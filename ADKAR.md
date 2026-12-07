@@ -1,6 +1,6 @@
 ### ADKAR Assessment: Smart-Recovery Self-Service Portal
 
-| Group | Awareness | Desire | Knowledge | Ability | Reinforcement | Key risk | Mitigation |
+| Group | Awareness | Desire | Knowledge | Ability | Reinforcement |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Customers** | Low: most do not know they can pay online and think they have to call (SN-017) | Medium: those who want control will use it (about 40% per SN-099), but some will never use a portal (SN-009) | Low: they cannot see what they owe or what they were told on earlier calls (SN-002, SN-047, SN-065) | Medium: straightforward cases are easy to self-serve, but hardship and disputed balances are not (SN-054, SN-120) | Low: nothing confirms to them that their case moved or that a promise was recorded |
 
