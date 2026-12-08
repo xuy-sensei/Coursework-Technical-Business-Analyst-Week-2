@@ -8,7 +8,7 @@ Phase 1 is limited to six capabilities that fit one 3-month build (A-05, FA-11).
 
 | # | Capability | Why it is in |
 |---|---|---|
-| 1 | **SS-03 Promise-to-pay capture with date.** A promise cannot be saved without a date. It writes to the legacy system, and the spreadsheet is fed from it, so nothing is typed twice. It confirms the promise on screen. | Best ROI: 1,387% base, 551% at half the uplift, payback 0.5 months. Medium build (£85k). It fixes PP-12 and PP-13 and removes about 101 h a month of reconciliation. |
+| 1 | **SS-03 Promise-to-pay capture with date.** A promise cannot be saved without a date. It writes to the legacy system, and the spreadsheet is fed from it, so nothing is typed twice. It confirms the promise on screen. This will be filled out by customers, reps will also fill this out by taking customers info over the phone if they choose to do that. | Best ROI: 1,387% base, 551% at half the uplift, payback 0.5 months. Medium build (£85k). It fixes PP-12 and PP-13 and removes about 101 h a month of reconciliation. |
 | 2 | **PF-01 Enforced follow-up ownership (minimal).** Every open promise has a next action, due date and named owner. Team leaders see overdue follow-ups. | PF-01 is the prerequisite for SS-03: promised dates must be recorded and honoured internally first. 15% of follow-ups have no date (B-03). |
 | 3 | **Single status list for promise fields only.** The agreed status codes cover promise and follow-up status, and nothing else. | This is a narrow slice of PF-02. It stops the legacy system and the spreadsheet disagreeing on promises (PP-14) without cleaning the whole export. |
 | 4 | **"Talk to a person" route with case context.** Any customer can leave the portal flow and reach a rep, who sees what they entered. | Mitigates the top customer ADKAR risk: no route to a human means customers go back to calling. |
@@ -19,7 +19,7 @@ Phase 1 is limited to six capabilities that fit one 3-month build (A-05, FA-11).
 
 ### 2a. Deferred for time
 
-These were in the earlier draft. They are worth doing but do not fit the 3-month build alongside the six above.
+These were in the earlier draft. They are worth doing but may not fit the 3-month build alongside the six above.
 
 | Item | Time reason | Revisit when |
 |---|---|---|
