@@ -2,25 +2,34 @@
 
 Built from the ROI ranking ([opportunities_model.md](./opportunities_model.md), [opportunities_scenarios.md](./opportunities_scenarios.md)), the ADKAR risks ([ADKAR.md](./ADKAR.md)) and the prerequisites in [ss_candidate_table.md](./ss_candidate_table.md) and [pain_point_register.md](./pain_point_register.md).
 
-**Tiers:** **Core** = recommended Phase 1. **Optional** = pick if budget and appetite allow. Pick the ones you find credible.
+Phase 1 is limited to six capabilities that fit one 3-month build (A-05, FA-11). Everything else is deferred in section 2.
 
 ## 1. Included
 
-| # | Capability | Tier | Why it is in |
-|---|---|---|---|
-| 1 | **SS-03 Promise-to-pay capture with date.** A promise cannot be saved without a date. It writes to the legacy system, and the spreadsheet is fed from it, so nothing is typed twice. | Core | Best ROI: 1,387% base, 551% at half the uplift, payback 0.5 months. Medium build (£85k). It fixes PP-12 and PP-13 and removes about 101 h a month of reconciliation. |
-| 2 | **PF-01 Enforced follow-up ownership (minimal).** Every open promise has a next action, due date and named owner. Team leaders see overdue follow-ups. | Core | PF-01 is the prerequisite for SS-03: promised dates must be recorded and honoured internally first. 15% of follow-ups have no date (B-03). |
-| 3 | **Single status list for promise fields only.** The agreed status codes cover promise and follow-up status, and nothing else. | Core | This is a narrow slice of PF-02. It stops the legacy system and the spreadsheet disagreeing on promises (PP-14) without cleaning the whole export. |
-| 4 | **"Talk to a person" route with case context.** Any customer can leave the portal flow and reach a rep, who sees what they entered. | Core | Mitigates the top customer ADKAR risk: no route to a human means customers go back to calling. |
-| 5 | **Confirmation of every promise on screen and by email.** | Core | Customers' Reinforcement is Low. Confirmation shows a promise was recorded. |
-| 6 | **Screening of `risk_flag` = Y accounts (16%).** Flagged accounts get a rep-led path, not the promise form. | Core | Compliance's main concern is a vulnerable customer reaching automation. This is an exclusion rule, built as a simple check. |
-| 7 | **Audit trail for promises.** One log of who recorded what and when. | Core | Compliance cannot approve without a single audit trail (SN-008). |
-| 8 | **Pilot with a control group and a weekly rep summary.** Shows promises captured, hours saved, re-contacts avoided and escalated cases with context. | Core | Tests the Low-confidence uplift before more spend. Gives reps proof the portal works (Reinforcement). |
-| 9 | **SS-01 Contact and promise status check, internal read-only view for reps.** | Optional | Low risk and shows reps one contact history. But the model gives ROI of -95%, and it needs a single contact record (PF-02), which Phase 1 does not deliver. Include only as a small view of promise data. |
-| 10 | **PF-03 Fixed outcome codes for contact logging.** | Optional | Gives cleaner data for Phase 2 sizing. No priced benefit, so it is a data-quality extra. |
-| 11 | **Reps' input on which cases stay rep-led (workshop, before build).** | Optional, but cheap | Addresses the rep Desire risk (SN-018, SN-097) at almost no cost. Worth doing even if little else is chosen. |
+| # | Capability | Why it is in |
+|---|---|---|
+| 1 | **SS-03 Promise-to-pay capture with date.** A promise cannot be saved without a date. It writes to the legacy system, and the spreadsheet is fed from it, so nothing is typed twice. It confirms the promise on screen. | Best ROI: 1,387% base, 551% at half the uplift, payback 0.5 months. Medium build (£85k). It fixes PP-12 and PP-13 and removes about 101 h a month of reconciliation. |
+| 2 | **PF-01 Enforced follow-up ownership (minimal).** Every open promise has a next action, due date and named owner. Team leaders see overdue follow-ups. | PF-01 is the prerequisite for SS-03: promised dates must be recorded and honoured internally first. 15% of follow-ups have no date (B-03). |
+| 3 | **Single status list for promise fields only.** The agreed status codes cover promise and follow-up status, and nothing else. | This is a narrow slice of PF-02. It stops the legacy system and the spreadsheet disagreeing on promises (PP-14) without cleaning the whole export. |
+| 4 | **"Talk to a person" route with case context.** Any customer can leave the portal flow and reach a rep, who sees what they entered. | Mitigates the top customer ADKAR risk: no route to a human means customers go back to calling. |
+| 5 | **Screening of `risk_flag` = Y accounts (16%).** Flagged accounts get a rep-led path, not the promise form. | Compliance's main concern is a vulnerable customer reaching automation. This is an exclusion rule, built as a simple check. |
+| 6 | **Pilot with a control group and a weekly rep summary.** Shows promises captured, hours saved, re-contacts avoided and escalated cases with context. | Tests the Low-confidence uplift before more spend. Gives reps proof the portal works (Reinforcement). |
 
 ## 2. Excluded, with reasons
+
+### 2a. Deferred for time
+
+These were in the earlier draft. They are worth doing but do not fit the 3-month build alongside the six above.
+
+| Item | Time reason | Revisit when |
+|---|---|---|
+| **Confirmation of promises by email** | On-screen confirmation comes with SS-03. Email adds a templating, sending and testing step to a build with no spare time. | Right after go-live, as a small release in the pilot period. |
+| **Full audit trail for promises** | Phase 1 relies on the record's own date, user and owner. A single log across both systems needs PF-02, which is not in this window. | With PF-02 in Phase 2. Compliance should agree this gap early. |
+| **SS-01 internal read-only status view for reps** | Needs a single contact record (PF-02), so it cannot be built in this window. Modelled ROI is -95%. | After PF-02. |
+| **PF-03 Fixed outcome codes for contact logging** | No priced benefit. It would take build and training time from SS-03. | Phase 2, ahead of SS-04 sizing. |
+| **Rep workshop on which cases stay rep-led** | It is cheap but sits before build and would delay the start. Reps' views are gathered through the pilot champions instead. | Hold it before SS-04 design, where the rep-led boundary matters most. |
+
+### 2b. Excluded for cost, risk or missing prerequisites
 
 | Item | Reason | Revisit when |
 |---|---|---|
@@ -61,4 +70,4 @@ Built from the ROI ranking ([opportunities_model.md](./opportunities_model.md), 
 
 Phase 1 is built around SS-03, the top-ranked opportunity: 1,387% ROI in the base case, 551% in the conservative case, and payback in about a month. It costs £85k with a medium, rules-based build, and it removes about 101 hours a month of double entry and fixes the 15% of follow-ups with no date. PF-01 and a narrow status list are added because SS-03 cannot work without them. SS-04, the second-ranked opportunity, is held back because its build is twice the cost, its rule for straightforward cases is not agreed, and it depends on compliance sign-off. SS-01, SS-02 and SS-05 do not pay back in any scenario.
 
-The change risks are handled in the scope, not left to later. The human route and email confirmation protect customers, the rep workshop, weekly summary and champions address rep resistance, and the risk-flag screening, audit trail and early compliance review address the compliance risk. The main weakness is that almost all of the benefit rests on a Low-confidence finance uplift. The control-group pilot tests this before SS-04 is funded, and the scope stops if the uplift falls below break-even.
+The change risks are handled in the scope, not left to later. The human route and on-screen confirmation protect customers, the weekly summary and pilot champions address rep resistance, and the risk-flag screening and early compliance review address the compliance risk. The deferred items (email confirmation, a full audit trail, the rep workshop) are a known gap, and compliance should agree the interim audit position early. The main weakness is that almost all of the benefit rests on a Low-confidence finance uplift. The control-group pilot tests this before SS-04 is funded, and the scope stops if the uplift falls below break-even.
