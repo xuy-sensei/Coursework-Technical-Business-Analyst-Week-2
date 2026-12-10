@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rep: promise saved</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><strong>Legacy Trust: Smart-Recovery (rep)</strong><a href="rep-start.html">Rep entry start</a></header>
+<div class="wrap">
+<main>
+  <span class="badge b1">Phase 1: rep-entered promise capture</span>
+  <h1>Promise saved</h1>
+  <div class="ok">Saved once to the legacy system. The spreadsheet is fed from it. Nothing to type twice.</div>
+  <table>
+    <tr><th>Account reference</th><td>SR-1001</td></tr>
+    <tr><th>Promise date</th><td>The date entered</td></tr>
+    <tr><th>Owner / next action / due date</th><td>As entered</td></tr>
+    <tr><th>Entered by / channel / time</th><td>The rep / phone / time of save</td></tr>
+    <tr><th>Group</th><td>Pilot or control (set at save, cannot be changed)</td></tr>
+  </table>
+  <a class="btn secondary" href="rep-start.html">Take another promise</a>
+</main>
+<aside class="note">
+  <h2>Annotation: Confirmation (rep)</h2>
+  <dl>
+    <dt>Story IDs</dt>
+    <dd>PTP-06 (CLTBPKH-23), PTP-07 (24), RPT-05 (40), RPT-03 (38), NFR-01 (43). Map steps S8, S9, E1.</dd>
+    <dt>Key data shown</dt>
+    <dd>Saved date and account reference, owner, next action, due date, who entered it, channel, time, and the pilot or control group.</dd>
+    <dt>Rule</dt>
+    <dd>Shown only after the save succeeds. A failed write saves nothing, tells the rep and flags the case. A promise saved twice by mistake gives one record. The group is set from the first promise and cannot be changed. Status comes from the single agreed list (PTP-01), whose values are not yet agreed.</dd>
+    <dt>Next step</dt>
+    <dd>The owner records follow-up in the legacy system's existing follow-up function (E1).</dd>
+    <dt>Branch outcome</dt>
+    <dd>End of the Phase 1 main path. A failed write would show "not saved" here instead.</dd>
+  </dl>
+</aside>
+</div>
+</body>
+</html>

@@ -1,0 +1,1052 @@
+Summary,Issue key,Issue id,Issue Type,Status,Project key,Project name,Project type,Project lead,Project lead id,Project description,Priority,Resolution,Assignee,Assignee Id,Reporter,Reporter Id,Creator,Creator Id,Created,Updated,Last Viewed,Resolved,Due date,Votes,Description,Environment,Watchers,Watchers Id,Original estimate,Remaining Estimate,Time Spent,Work Ratio,Σ Original Estimate,Σ Remaining Estimate,Σ Time Spent,Security Level,Inward issue link (Cloners),Inward issue link (Cloners),Inward issue link (Cloners),Inward issue link (Cloners),Inward issue link (Cloners),Inward issue link (Cloners),Inward issue link (Cloners),Inward issue link (Cloners),Inward issue link (Cloners),Inward issue link (Cloners),Inward issue link (Cloners),Inward issue link (Cloners),Inward issue link (Cloners),Inward issue link (Cloners),Inward issue link (Cloners),Inward issue link (Cloners),Inward issue link (Cloners),Inward issue link (Cloners),Inward issue link (Cloners),Inward issue link (Cloners),Inward issue link (Cloners),Inward issue link (Cloners),Inward issue link (Cloners),Inward issue link (Cloners),Inward issue link (Cloners),Inward issue link (Cloners),Inward issue link (Cloners),Inward issue link (Cloners),Inward issue link (Cloners),Inward issue link (Cloners),Inward issue link (Cloners),Inward issue link (Cloners),Inward issue link (Cloners),Inward issue link (Cloners),Inward issue link (Cloners),Inward issue link (Cloners),Inward issue link (Cloners),Inward issue link (Cloners),Inward issue link (Cloners),Inward issue link (Cloners),Inward issue link (Cloners),Outward issue link (Cloners),Custom field (Development),Custom field (Issue colour),Custom field (Rank),Custom field (Start date),Custom field (Team),Parent,Parent key,Parent summary,Status category,Status category changed
+AV-01,CLTBPKH-10,10009,Story,To Do,CLTBPKH,C27-legacy-trust-bank-portal-krzysztof-hajda,software,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,,Medium,,,,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,09/Dec/26 5:06 PM,09/Dec/26 5:58 PM,09/Dec/26 5:58 PM,,,0,"+*Title*+
+
+Confirm who I am at the portal
+
++*User story*+
+
+As a customer opening the portal, I want to confirm who I am with my account reference and one identifier, so that only I can record a promise on my account.
+
++*Business Value*+
+
+Protects accounts and gives Compliance a control they can sign off. Dependency in the scope doc, section 4
+
++*Dependencies*+
+
+None (blocked until Daniel signs off the check as the control, A1)
+
++*Priority*+
+
+P2
+
++*Acceptance Criteria*+
+
+* A customer who gives a matching account reference and identifier moves on to the {{risk_flag}} screen (S4).
+* A customer gets two tries. After the second failure, self-service stops and a rep case is created (AV-02). A third try is not possible.
+* The error message does not say which of the two values was wrong.
+* Each attempt is recorded with the time and the result. The identifier itself is not stored in the log or in case notes.
+* The two-tries limit cannot be bypassed by refreshing or reopening the page.
+* Only the roles that need an identity result can see it.
+* Not live until Daniel has signed off the check as the control (A1).",,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,CLTBPKH-8,{},,0|i0001p:,,,10001,CLTBPKH-2,Access and Verification,To Do,09/Dec/26 5:06 PM
+AV-02,CLTBPKH-11,10010,Story,To Do,CLTBPKH,C27-legacy-trust-bank-portal-krzysztof-hajda,software,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,,Medium,,,,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,09/Dec/26 5:09 PM,09/Dec/26 5:58 PM,09/Dec/26 5:58 PM,,,0,"+*Title*+
+
+Hand over a failed identity check
+
++*User story*+
+
+As a customer who cannot be verified, I want my case passed to a representative, so that I can still get my promise recorded without starting again.
+
++*Business Value*+
+
+About 13% of portal identity checks fail (323 of 2,541). Without this exit those customers go back to calling
+
++*Dependencies*+
+
+AV-01, RTE-01
+
++*Priority*+
+
+P2
+
++*Acceptance Criteria*+
+
+* After the second failed check, the customer is told a representative will deal with it and the case is created at once.
+* The case carries the context pack (RTE-01) with the trigger ""identity check failed"".
+* The customer is not offered the promise form after a failed check.
+* The case is counted in the weekly identity-failure figure (RPT-06).",,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,CLTBPKH-8,{},,0|i0001v:,,,10001,CLTBPKH-2,Access and Verification,To Do,09/Dec/26 5:09 PM
+AV-03,CLTBPKH-12,10011,Story,To Do,CLTBPKH,C27-legacy-trust-bank-portal-krzysztof-hajda,software,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,,Medium,,,,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,09/Dec/26 5:11 PM,09/Dec/26 5:59 PM,09/Dec/26 5:59 PM,,,0,"+*Title*+
+
+Verify a caller before taking a promise
+
++*User story*+
+
+As a collections representative on a call, I want the system to require that I have verified the customer before I open the promise form, so that I never record a promise against the wrong account.
+
++*Business Value*+
+
+Same identity control for the phone entry as for the portal
+
++*Dependencies*+
+
+None (method TBC, A2)
+
++*Priority*+
+
+P2
+
++*Acceptance Criteria*+
+
+* The promise form cannot be opened from a call until the rep has recorded that the customer was verified.
+* If the rep cannot verify the customer, no promise is saved and the case stays with the rep with its context kept.
+* The verification outcome (verified or not) is recorded against the case with the rep's name and the time.",,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,CLTBPKH-8,{},,0|i00028:,,,10001,CLTBPKH-2,Access and Verification,To Do,09/Dec/26 5:11 PM
+AV-04,CLTBPKH-13,10012,Story,To Do,CLTBPKH,C27-legacy-trust-bank-portal-krzysztof-hajda,software,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,,Medium,,,,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,09/Dec/26 5:11 PM,09/Dec/26 6:00 PM,09/Dec/26 6:00 PM,,,0,"+*Title*+
+
+Take a verification-failed case
+
++*User story*+
+
+As a collections representative picking up an identity-failed portal case, I want the context and a verification step before the form, so that a genuine promise is still captured with a date and the customer does not repeat themselves.
+
++*Business Value*+
+
+Recovers promises that would otherwise be lost. Removes the repeat-your-story pain (PP-06)
+
++*Dependencies*+
+
+AV-02, AV-03, PTP-04
+
++*Priority*+
+
+P2
+
++*Acceptance Criteria*+
+
+* The rep sees the trigger, what the customer entered, the step reached and the time before contacting the customer.
+* When the rep verifies the customer and the customer offers a promise, it goes through the same {{risk_flag}} screen and ""no date, no save"" rule as every other promise.
+* When the rep cannot verify the customer, no promise is saved and the case stays with the rep with its context kept.
+* The customer is not asked again for details already entered.",,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,CLTBPKH-8,{},,0|i0002d:,,,10001,CLTBPKH-2,Access and Verification,To Do,09/Dec/26 5:11 PM
+VIS-01,CLTBPKH-14,10013,Story,To Do,CLTBPKH,C27-legacy-trust-bank-portal-krzysztof-hajda,software,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,,Medium,,,,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,09/Dec/26 5:13 PM,09/Dec/26 6:01 PM,09/Dec/26 6:00 PM,,,0,"+*Title*+
+
+See my promise confirmed
+
++*User story*+
+
+As a customer who has just made a promise, I want to see the date and details on screen, so that I know it was recorded.
+
++*Business Value*+
+
+Reinforces trust (customer ADKAR reinforcement gap) and cuts ""did it work?"" calls
+
++*Dependencies*+
+
+PTP-03, PTP-06
+
++*Priority*+
+
+P2
+
++*Acceptance Criteria*+
+
+* The confirmation appears within the same session as the save and shows the promise date and the account reference.
+* The confirmation only appears after the promise is saved. If the save fails, the customer sees that it was not saved and what to do next (NFR-01).
+* The confirmation page tells the customer how to reach a person (RTE-06).",,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,CLTBPKH-8,{},,0|i0002p:,,,10002,CLTBPKH-3,Account Visibility,To Do,09/Dec/26 5:13 PM
+VIS-02,CLTBPKH-15,10014,Story,To Do,CLTBPKH,C27-legacy-trust-bank-portal-krzysztof-hajda,software,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,,Medium,,,,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,09/Dec/26 5:14 PM,09/Dec/26 6:01 PM,09/Dec/26 6:01 PM,,,0,"+*Title*+
+
+See where each promise stands
+
++*User story*+
+
+As a collections representative, I want to see each of my open promises with its status, owner, next action and due date in one place, so that I do not carry follow-ups in my head or in a spreadsheet.
+
++*Business Value*+
+
+Fewer follow-ups lost between shifts (about 20% today, SN-040)
+
++*Dependencies*+
+
+PTP-01, PTP-07
+
++*Priority*+
+
+P2
+
++*Acceptance Criteria*+
+
+* Every open promise shows exactly one status from the agreed list (PTP-01), an owner, a next action and a due date.
+* A rep sees only their own promises by default. A team leader can see the whole team's.
+* The list and the legacy record always show the same status.",,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,CLTBPKH-8,{},,0|i0002t:,,,10002,CLTBPKH-3,Account Visibility,To Do,09/Dec/26 5:14 PM
+VIS-03,CLTBPKH-16,10015,Story,To Do,CLTBPKH,C27-legacy-trust-bank-portal-krzysztof-hajda,software,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,,Low,,,,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,09/Dec/26 5:14 PM,09/Dec/26 6:01 PM,09/Dec/26 6:01 PM,,,0,"+*Title*+
+
+See contact history for an account
+
++*User story*+
+
+As a collections representative, I want a read-only view of who has contacted an account and what was said, so that we stop contacting the same customer twice.
+
++*Business Value*+
+
+Fewer duplicate contacts. Modelled ROI is -95% on its own, so it is an enabler
+
++*Dependencies*+
+
+PF-02 (Phase 2)
+
++*Priority*+
+
+P3
+
++*Acceptance Criteria*+
+
+* A rep can see every contact on an account from one place, whichever rep or channel made it.
+* The view is read-only.
+* Not built until contacts sit in a single record (PF-02).",,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,CLTBPKH-8,{},,0|i00034:,,,10002,CLTBPKH-3,Account Visibility,To Do,09/Dec/26 5:14 PM
+VIS-04,CLTBPKH-17,10016,Story,To Do,CLTBPKH,C27-legacy-trust-bank-portal-krzysztof-hajda,software,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,,Low,,,,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,09/Dec/26 5:14 PM,09/Dec/26 6:01 PM,09/Dec/26 5:15 PM,,,0,"+*Title*+
+
+See my balance and status
+
++*User story*+
+
+As a customer, I want to see my balance and the status of my case, so that I do not have to call to find out.
+
++*Business Value*+
+
+Fewer repeat calls and one status story for customers. Modelled ROI is -100%, so not priced
+
++*Dependencies*+
+
+PF-02, PTP-01
+
++*Priority*+
+
+P3
+
++*Acceptance Criteria*+
+
+* A verified customer sees a balance and a status that match what a rep would see.
+* A customer with {{risk_flag}} = Y is not shown the lookup and is routed to a rep (RTE-02).
+* Not built until PF-02 delivers one status vocabulary and clean data.",,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,CLTBPKH-8,{},,0|i00037:,,,10002,CLTBPKH-3,Account Visibility,To Do,09/Dec/26 5:14 PM
+PTP-01,CLTBPKH-18,10017,Story,To Do,CLTBPKH,C27-legacy-trust-bank-portal-krzysztof-hajda,software,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,,High,,,,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,09/Dec/26 5:16 PM,09/Dec/26 6:02 PM,09/Dec/26 6:01 PM,,,0,"+*Title*+
+
+One status list for promises
+
++*User story*+
+
+As a team leader, I want every promise to carry one status from an agreed list, so that the legacy system and the spreadsheet stop disagreeing.
+
++*Business Value*+
+
+Fixes conflicting status (PP-14). Prerequisite for reliable reporting
+
++*Dependencies*+
+
+None (list to be agreed with Operations and Compliance)
+
++*Priority*+
+
+P1
+
++*Acceptance Criteria*+
+
+* The list has one agreed set of values covering promise and follow-up status only. Anything else is out of scope.
+* Every promise has exactly one status from the list. A free-text or blank status cannot be saved.
+* The legacy record and the spreadsheet show the same status for the same promise.
+* The count of distinct promise status codes falls to the agreed list after launch (RPT-04).",,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,CLTBPKH-8,{},,0|i0003h:,,,10003,CLTBPKH-4,Promise-to-pay / Payment-plan journey,To Do,09/Dec/26 5:16 PM
+PTP-02,CLTBPKH-19,10018,Story,To Do,CLTBPKH,C27-legacy-trust-bank-portal-krzysztof-hajda,software,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,,Medium,,,,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,09/Dec/26 5:16 PM,09/Dec/26 6:02 PM,09/Dec/26 6:02 PM,,,0,"+*Title*+
+
+Say what I want to do
+
++*User story*+
+
+As a customer who has passed the checks, I want to choose between making a promise, raising a dispute, complaint or hardship, or something else, so that I am sent to the right place straight away.
+
++*Business Value*+
+
+Stops customers being forced down a path that does not fit
+
++*Dependencies*+
+
+AV-01, RTE-02, PTP-04
+
++*Priority*+
+
+P2
+
++*Acceptance Criteria*+
+
+* The customer sees three visible options: promise to pay, dispute, complaint or hardship, and something else. None is free text.
+* Choosing ""promise to pay"" opens the date step. The other two choices route to a rep (RTE-03, RTE-04).
+* A customer cannot reach this screen without passing the identity check and the {{risk_flag}} screen.",,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,CLTBPKH-8,{},,0|i0003j:,,,10003,CLTBPKH-4,Promise-to-pay / Payment-plan journey,To Do,09/Dec/26 5:17 PM
+PTP-03,CLTBPKH-20,10019,Story,To Do,CLTBPKH,C27-legacy-trust-bank-portal-krzysztof-hajda,software,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,,Medium,,,,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,09/Dec/26 5:17 PM,09/Dec/26 6:02 PM,09/Dec/26 5:19 PM,,,0,"+*Title*+
+
+Give my promise date
+
++*User story*+
+
+As a customer, I want to enter the date I will pay, so that my promise is on record.
+
++*Business Value*+
+
+Adds the self-service channel to the SS-03 capture already live for reps
+
++*Dependencies*+
+
+PTP-02, PTP-04
+
++*Priority*+
+
+P2
+
++*Acceptance Criteria*+
+
+* The customer enters a date and sees the date in full before submitting.
+* The customer form uses the same fields and rules as the rep form (PTP-04, PTP-05).
+* Pressing ""talk to a person"" is possible at any point on the form (RTE-06).
+* The date is checked by PTP-05 before anything is saved.",,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,CLTBPKH-8,{},,0|i0003s:,,,10003,CLTBPKH-4,Promise-to-pay / Payment-plan journey,To Do,09/Dec/26 5:17 PM
+PTP-04,CLTBPKH-21,10020,Story,To Do,CLTBPKH,C27-legacy-trust-bank-portal-krzysztof-hajda,software,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,,High,,,,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,09/Dec/26 5:17 PM,09/Dec/26 6:02 PM,09/Dec/26 6:02 PM,,,0,"+*Title*+
+
+Record a promise taken on a call
+
++*User story*+
+
+As a collections representative, I want to record a promise a customer gives me on the phone in one form with fixed rules, so that every promise is captured the same way.
+
++*Business Value*+
+
+The core of SS-03: ROI 1,387%, payback 0.5 months. Reps record the promises where the measured pain sits
+
++*Dependencies*+
+
+None (the rep verifies the caller by current practice, A2)
+
++*Priority*+
+
+P1
+
++*Acceptance Criteria*+
+
+* The form opens for an account only after it has passed the {{risk_flag}} screen (RTE-02).
+* The record shows the promise was taken by phone, with the rep's name and the time.
+* The form shows the option ""Dispute, complaint or hardship"". Selecting it routes the case as in RTE-03.
+* The form carries the fields and rules in PTP-05 and PTP-07. Nothing can be saved by another route.",,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,CLTBPKH-8,{},,0|i0003t:,,,10003,CLTBPKH-4,Promise-to-pay / Payment-plan journey,To Do,09/Dec/26 5:17 PM
+PTP-05,CLTBPKH-22,10021,Story,To Do,CLTBPKH,C27-legacy-trust-bank-portal-krzysztof-hajda,software,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,,High,,,,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,09/Dec/26 5:17 PM,09/Dec/26 6:03 PM,09/Dec/26 6:03 PM,,,0,"+*Title*+
+
+No promise without a date
+
++*User story*+
+
+As a team leader, I want the system to refuse a promise that has no date, an unacceptable date or an account that does not exist, so that no promise sits in ""pending callback"" for months.
+
++*Business Value*+
+
+16% of promises have no date today (192 of 1,195). Target: 0
+
++*Dependencies*+
+
+PTP-04
+
++*Priority*+
+
+P1
+
++*Acceptance Criteria*+
+
+* A promise with no date cannot be saved. The person sees why.
+* A date outside the allowed window cannot be saved. The person sees why. The window is set by Operations and Compliance (A3). A customer in Phase 1b is routed to a rep instead (RTE-05).
+* A date typed in any accepted format is stored in one format. An impossible date is rejected.
+* An account reference that does not exist is rejected.
+* After launch, promises captured through the form with no date: 0.",,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,CLTBPKH-8,{},,0|i00041:,,,10003,CLTBPKH-4,Promise-to-pay / Payment-plan journey,To Do,09/Dec/26 5:17 PM
+PTP-06,CLTBPKH-23,10022,Story,To Do,CLTBPKH,C27-legacy-trust-bank-portal-krzysztof-hajda,software,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,,High,,,,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,09/Dec/26 5:17 PM,09/Dec/26 6:03 PM,09/Dec/26 6:03 PM,,,0,"+*Title*+
+
+Save a promise once
+
++*User story*+
+
+As a collections representative, I want a promise saved once to the legacy system, with the spreadsheet fed from it, so that I never type it twice.
+
++*Business Value*+
+
+About 101 hours a month of reconciliation released (B-02). Capacity, not cash
+
++*Dependencies*+
+
+PTP-05, PTP-01, NFR-01, legacy system write access (external dependency, scope section 4)
+
++*Priority*+
+
+P1
+
++*Acceptance Criteria*+
+
+* A promise is written to the legacy system once. The spreadsheet is updated from that record, with no separate typing.
+* The rep sees the saved date and account reference only after the save succeeds. If the write fails, nothing is partly saved, the rep is told, and the case is flagged (NFR-01).
+* A promise that is saved twice by mistake produces one record.
+* Each saved promise records who entered it, the channel and the time.",,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,CLTBPKH-8,{},,0|i0004g:,,,10003,CLTBPKH-4,Promise-to-pay / Payment-plan journey,To Do,09/Dec/26 5:17 PM
+PTP-07,CLTBPKH-24,10023,Story,To Do,CLTBPKH,C27-legacy-trust-bank-portal-krzysztof-hajda,software,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,,High,,,,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,09/Dec/26 5:17 PM,09/Dec/26 6:03 PM,09/Dec/26 5:21 PM,,,0,"+*Title*+
+
+Give every promise an owner and a due action
+
++*User story*+
+
+As a team leader, I want every promise saved with a named owner, a next action and a due date, so that nothing falls between shifts.
+
++*Business Value*+
+
+15% of follow-ups have no date (about 675 a month). Prerequisite for SS-03 (PF-01)
+
++*Dependencies*+
+
+PTP-06
+
++*Priority*+
+
+P1
+
++*Acceptance Criteria*+
+
+* A promise cannot be saved without a named owner, a next action and a due date.
+* A portal promise is given an owner by a rule agreed with Operations. Until the rule exists (A5, TBC), a portal promise with no owner appears on the team leader's no-owner list (RTE-07).
+* Owner, next action and due date can be changed only by a rep or team leader. The record shows who last changed it and when (RPT-05).",,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,CLTBPKH-8,{},,0|i0004n:,,,10003,CLTBPKH-4,Promise-to-pay / Payment-plan journey,To Do,09/Dec/26 5:17 PM
+PTP-08,CLTBPKH-25,10024,Story,To Do,CLTBPKH,C27-legacy-trust-bank-portal-krzysztof-hajda,software,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,,Medium,,,,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,09/Dec/26 5:17 PM,09/Dec/26 6:03 PM,09/Dec/26 6:03 PM,,,0,"+*Title*+
+
+Work the follow-up on time
+
++*User story*+
+
+As a collections representative, I want to see my follow-ups due and record what I did, so that each promise is followed up by its date.
+
++*Business Value*+
+
+Closes the loop: promise captured, followed up (E1). Drives the recovery uplift
+
++*Dependencies*+
+
+PTP-07, VIS-02
+
++*Priority*+
+
+P2
+
++*Acceptance Criteria*+
+
+* A rep sees each promise due today and overdue first.
+* Recording the action requires a result and a new next action and due date, or the promise is closed with a status from the agreed list.
+* When a promise has been reassigned by a team leader (RTE-08) or had no owner, its owner records the next action and due date (X5.2) before it counts as followed up.
+* A promise with no recorded action by its due date appears on the team leader's list the same day (RTE-07).",,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,CLTBPKH-8,{},,0|i00051:,,,10003,CLTBPKH-4,Promise-to-pay / Payment-plan journey,To Do,09/Dec/26 5:17 PM
+RTE-01,CLTBPKH-26,10025,Story,To Do,CLTBPKH,C27-legacy-trust-bank-portal-krzysztof-hajda,software,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,,Medium,,,,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,09/Dec/26 5:23 PM,09/Dec/26 6:05 PM,09/Dec/26 6:04 PM,,,0,"+*Title*+
+
+Send every routed case with its context
+
++*User story*+
+
+As a collections representative, I want every case routed to me from the portal to arrive with the trigger, what the customer entered, the step reached, the channel and the time, so that I never have to ask the customer again.
+
++*Business Value*+
+
+Faster next action (O5). Answers the rep concern that unsupported cases return with no context
+
++*Dependencies*+
+
+None
+
++*Priority*+
+
+P2
+
++*Acceptance Criteria*+
+
+* 100% of cases routed from the portal (identity failure, flagged, dispute, ""something else"", date outside window, ""talk to a person"") have a context pack.
+* The pack holds: account, trigger, what was entered, step reached, channel, time and {{risk_flag}}.
+* The rep never has to ask the customer for something already in the pack.
+* If part of the pack is missing, the case is still created and the missing item is shown as missing.",,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,CLTBPKH-8,{},,0|i00057:,,,10004,CLTBPKH-5,Routing and exception handling,To Do,09/Dec/26 5:23 PM
+RTE-02,CLTBPKH-27,10026,Story,To Do,CLTBPKH,C27-legacy-trust-bank-portal-krzysztof-hajda,software,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,,High,,,,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,09/Dec/26 5:23 PM,09/Dec/26 6:06 PM,09/Dec/26 6:06 PM,,,0,"+*Title*+
+
+Keep flagged accounts out of the form
+
++*User story*+
+
+As a compliance officer, I want no account with {{risk_flag}} = Y to be offered the promise form, so that a vulnerable customer never reaches automation.
+
++*Business Value*+
+
+Control O8: 519 accounts (16%). Target: 0 offered the form. Removes the main compliance blocker
+
++*Dependencies*+
+
+None (needs {{risk_flag}} accurate enough, A7)
+
++*Priority*+
+
+P1
+
++*Acceptance Criteria*+
+
+* The screen runs before the promise form, on the rep form and, in Phase 1b, on the customer entry.
+* 0 accounts with {{risk_flag}} = Y are offered the promise form.
+* A flagged account goes to RTE-03. In Phase 1b the customer is not told the reason in terms of a flag.
+* If the {{risk_flag}} value cannot be read, the account is treated as flagged.",,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,CLTBPKH-8,{},,0|i0005k:,,,10004,CLTBPKH-5,Routing and exception handling,To Do,09/Dec/26 5:23 PM
+RTE-03,CLTBPKH-28,10027,Story,To Do,CLTBPKH,C27-legacy-trust-bank-portal-krzysztof-hajda,software,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,,High,,,,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,09/Dec/26 5:23 PM,09/Dec/26 6:06 PM,09/Dec/26 5:25 PM,,,0,"+*Title*+
+
+Take flagged and disputed cases out of the form
+
++*User story*+
+
+As a collections representative, I want a flagged account, or a customer who raises a dispute, complaint or hardship, taken out of the promise form and handled rep-led, so that a vulnerable or disputed customer never gets an automated promise.
+
++*Business Value*+
+
+Keeps vulnerable and disputed customers out of the promise path (PP-05). Evidence for Daniel's sign-off on the X2 / X3 exit
+
++*Dependencies*+
+
+RTE-02, PTP-04
+
++*Priority*+
+
+P1
+
++*Acceptance Criteria*+
+
+* A flagged account does not open the promise form. The rep is told the account is handled rep-led.
+* A rep selecting the visible option ""Dispute, complaint or hardship"" saves no promise and marks the case rep-led. The option is not free text.
+* Each exit is recorded with its trigger (flag or selected option), the rep and the time, so Compliance can count them (RPT-06).
+* Handling after the exit is outside Phase 1. A customer choosing the option on the portal, and the context pack, arrive in Phase 1b (PTP-02, RTE-01).",,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,CLTBPKH-8,{},,0|i0005p:,,,10004,CLTBPKH-5,Routing and exception handling,To Do,09/Dec/26 5:23 PM
+RTE-04,CLTBPKH-29,10028,Story,To Do,CLTBPKH,C27-legacy-trust-bank-portal-krzysztof-hajda,software,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,,Medium,,,,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,09/Dec/26 5:24 PM,09/Dec/26 6:06 PM,09/Dec/26 5:26 PM,,,0,"+*Title*+
+
+Route ""something else"" to a person
+
++*User story*+
+
+As a customer whose request the portal cannot take, I want to be told so and passed to a representative, so that I do not hit a dead end and give up.
+
++*Business Value*+
+
+Mitigates the top customer ADKAR risk: no route to a human
+
++*Dependencies*+
+
+RTE-01, PTP-02
+
++*Priority*+
+
+P2
+
++*Acceptance Criteria*+
+
+* Choosing ""something else"" shows the ""we can't take that online"" message (MSG-02) and creates a rep case.
+* The case carries the context pack and the trigger ""something else"".
+* No promise is saved from this path.",,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,CLTBPKH-8,{},,0|i00061:,,,10004,CLTBPKH-5,Routing and exception handling,To Do,09/Dec/26 5:24 PM
+RTE-05,CLTBPKH-30,10029,Story,To Do,CLTBPKH,C27-legacy-trust-bank-portal-krzysztof-hajda,software,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,,Medium,,,,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,09/Dec/26 5:24 PM,09/Dec/26 6:06 PM,09/Dec/26 5:26 PM,,,0,"+*Title*+
+
+Route a date that is outside the window
+
++*User story*+
+
+As a customer whose promise date is outside the allowed window, I want a representative to take it, so that my promise is still considered.
+
++*Business Value*+
+
+Stops silent refusals and keeps the date rule firm
+
++*Dependencies*+
+
+RTE-01, PTP-03, PTP-05
+
++*Priority*+
+
+P2
+
++*Acceptance Criteria*+
+
+* A date outside the window is not saved. The customer is told a representative will take it.
+* The case carries the date entered and the trigger ""date outside window"".
+* The rep can record a promise from this case only through the standard form (PTP-04).",,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,CLTBPKH-8,{},,0|i00065:,,,10004,CLTBPKH-5,Routing and exception handling,To Do,09/Dec/26 5:24 PM
+RTE-06,CLTBPKH-31,10030,Story,To Do,CLTBPKH,C27-legacy-trust-bank-portal-krzysztof-hajda,software,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,,Medium,,,,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,09/Dec/26 5:24 PM,09/Dec/26 6:07 PM,09/Dec/26 6:07 PM,,,0,"+*Title*+
+
+Talk to a person at any point
+
++*User story*+
+
+As a customer on the promise form, I want a ""Talk to a person"" option, so that I can leave self-service whenever it is not working for me.
+
++*Business Value*+
+
+Customers who cannot self-serve go to a rep, not back to calling without context
+
++*Dependencies*+
+
+RTE-01, PTP-03
+
++*Priority*+
+
+P2
+
++*Acceptance Criteria*+
+
+* The option is visible on every step of the form.
+* Pressing it stops the form, discards unsaved entries and creates a rep case with the context pack and the step reached.
+* The customer sees a confirmation that a representative will contact them.",,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,CLTBPKH-8,{},,0|i0006g:,,,10004,CLTBPKH-5,Routing and exception handling,To Do,09/Dec/26 5:24 PM
+RTE-07,CLTBPKH-33,10032,Story,To Do,CLTBPKH,C27-legacy-trust-bank-portal-krzysztof-hajda,software,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,,High,,,,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,09/Dec/26 5:24 PM,09/Dec/26 6:07 PM,09/Dec/26 5:28 PM,,,0,"+*Title*+
+
+See overdue and ownerless promises
+
++*User story*+
+
+As a team leader, I want a list of promises that are overdue with no action, or that have no owner, so that I can act the same day.
+
++*Business Value*+
+
+Faster next action (O6). Ends cases stuck in ""pending callback"" for months
+
++*Dependencies*+
+
+PTP-07
+
++*Priority*+
+
+P1
+
++*Acceptance Criteria*+
+
+* A promise whose due date has passed with no recorded action appears on the list the same day, with no grace period (A6, to confirm).
+* A legacy open promise with no named owner appears on the list.
+* The list shows owner, status, due date and days overdue, and can be filtered by owner.
+* A promise leaves the list once its owner has recorded a next action and a due date that has not passed (X5.2).",,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,CLTBPKH-8,{},,0|i0006t:,,,10004,CLTBPKH-5,Routing and exception handling,To Do,09/Dec/26 5:24 PM
+RTE-08,CLTBPKH-34,10033,Story,To Do,CLTBPKH,C27-legacy-trust-bank-portal-krzysztof-hajda,software,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,,High,,,,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,09/Dec/26 5:24 PM,09/Dec/26 6:07 PM,09/Dec/26 5:29 PM,,,0,"+*Title*+
+
+Reassign an overdue or ownerless promise
+
++*User story*+
+
+As a team leader, I want to reassign the owner of anything on the overdue or no-owner list, so that a named rep picks it up and records the next action.
+
++*Business Value*+
+
+Closes the manager intervention path (X5). Without a named owner, X5b promises have nobody to fix them
+
++*Dependencies*+
+
+RTE-07
+
++*Priority*+
+
+P1
+
++*Acceptance Criteria*+
+
+* A team leader can set a new owner on any promise on the list. The owner is required.
+* Setting an owner does not clear the item from the list. It stays until the owner records the next action and due date.
+* The record shows who made the change and when (RPT-05).
+* The promise appears on the new owner's follow-up list.",,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,CLTBPKH-8,{},,0|i0006v:,,,10004,CLTBPKH-5,Routing and exception handling,To Do,09/Dec/26 5:24 PM
+RTE-09,CLTBPKH-35,10034,Story,To Do,CLTBPKH,C27-legacy-trust-bank-portal-krzysztof-hajda,software,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,,Medium,,,,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,09/Dec/26 5:24 PM,09/Dec/26 6:07 PM,09/Dec/26 5:29 PM,,,0,"+*Title*+
+
+Handle an abandoned attempt
+
++*User story*+
+
+As a team leader, I want an abandoned portal attempt discarded cleanly and logged with the step reached, so that nothing half-saved reaches the records and we learn where customers stop.
+
++*Business Value*+
+
+Clearer reporting (O9). Where abandonment happens is not measured today
+
++*Dependencies*+
+
+PTP-03
+
++*Priority*+
+
+P2
+
++*Acceptance Criteria*+
+
+* A portal session with no activity for the agreed time (A4, TBC) discards the unsaved form. Nothing is saved.
+* The attempt is logged with the step reached and the time.
+* An abandoned attempt creates no rep case and sends no reminder.",,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,CLTBPKH-8,{},,0|i00074:,,,10004,CLTBPKH-5,Routing and exception handling,To Do,09/Dec/26 5:24 PM
+RPT-01,CLTBPKH-36,10035,Story,To Do,CLTBPKH,C27-legacy-trust-bank-portal-krzysztof-hajda,software,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,,High,,,,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,09/Dec/26 5:31 PM,09/Dec/26 6:08 PM,09/Dec/26 6:08 PM,,,0,"+*Title*+
+
+Weekly rep summary
+
++*User story*+
+
+As a collections representative, I want a weekly summary of promises captured, reconciliation hours saved and cases routed rep-led, so that I can see the new process is working for me.
+
++*Business Value*+
+
+Clearer reporting (O7). Addresses rep resistance, the main adoption risk. Must be live at pilot start
+
++*Dependencies*+
+
+PTP-06, PTP-07, RTE-03
+
++*Priority*+
+
+P1
+
++*Acceptance Criteria*+
+
+* A summary is issued weekly to each rep with three figures, each worked out as follows:
+** *Promises captured:* promises saved through the form that week.
+** *Reconciliation hours saved:* {{spreadsheet_reconcile}} time that week against the baseline of about 101 hours a month (B-02), by the same tracker query. Shown as capacity released, not cash.
+** *Cases routed rep-led:* exits recorded by RTE-03 that week.
+* The numbers match the legacy system for the same period.
+* The summary says clearly that month-end reconciliation figures stay unreliable until PF-02.
+* A rep with no activity gets a summary stating zero, not a blank.
+* Same-day re-contacts (accounts with 2 or more activities on the same day, B-04) and escalated cases with their context pack are added in Phase 1b. They are not ""avoided"", because avoidance needs a counterfactual.",,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,CLTBPKH-8,{},,0|i00075:,,,10005,CLTBPKH-6,Reporting and audit trail,To Do,09/Dec/26 5:31 PM
+RPT-02,CLTBPKH-37,10036,Story,To Do,CLTBPKH,C27-legacy-trust-bank-portal-krzysztof-hajda,software,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,,Medium,,,,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,09/Dec/26 5:31 PM,09/Dec/26 6:09 PM,09/Dec/26 6:09 PM,,,0,"+*Title*+
+
+Where customers give up
+
++*User story*+
+
+As an operations leader, I want a weekly count of abandoned attempts by the step reached, so that I can see where the portal loses customers.
+
++*Business Value*+
+
+Clearer reporting (O9). Gives a baseline that does not exist today
+
++*Dependencies*+
+
+RTE-09, RPT-01
+
++*Priority*+
+
+P2
+
++*Acceptance Criteria*+
+
+* The count is weekly and split by step reached.
+* Abandoned attempts also appear as a line in the weekly rep summary (RPT-01).
+* Abandoned attempts are never counted as promises.",,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,CLTBPKH-8,{},,0|i0007d:,,,10005,CLTBPKH-6,Reporting and audit trail,To Do,09/Dec/26 5:31 PM
+RPT-03,CLTBPKH-38,10037,Story,To Do,CLTBPKH,C27-legacy-trust-bank-portal-krzysztof-hajda,software,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,,High,,,,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,09/Dec/26 5:31 PM,09/Dec/26 6:09 PM,09/Dec/26 5:33 PM,,,0,"+*Title*+
+
+Compare pilot and control recoveries
+
++*User story*+
+
+As a finance partner, I want each promise tagged as pilot or control, so that I can split the monthly recoveries and prove or disprove the uplift before more is spent.
+
++*Business Value*+
+
+The 1,387% ROI rests on a Low-confidence 2.5% uplift. Break-even is about 0.14%
+
++*Dependencies*+
+
+PTP-06
+
++*Priority*+
+
+P1
+
++*Acceptance Criteria*+
+
+* Every promise records pilot or control group from the first one captured.
+* Group membership cannot be changed after the promise is saved.
+* Finance can split its monthly recoveries by group. Finance builds the comparison from its own monthly figure.
+* The comparison states the break-even uplift (about 0.14%) next to the observed uplift.",,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,CLTBPKH-8,{},,0|i0007s:,,,10005,CLTBPKH-6,Reporting and audit trail,To Do,09/Dec/26 5:31 PM
+RPT-04,CLTBPKH-39,10038,Story,To Do,CLTBPKH,C27-legacy-trust-bank-portal-krzysztof-hajda,software,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,,Medium,,,,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,09/Dec/26 5:31 PM,09/Dec/26 6:09 PM,09/Dec/26 5:33 PM,,,0,"+*Title*+
+
+Re-measure the baselines
+
++*User story*+
+
+As an operations leader, I want the Week 1 baselines re-measured the same way after launch, so that benefits are shown against evidence.
+
++*Business Value*+
+
+Shows reconciliation hours, follow-ups with no date and status codes moving
+
++*Dependencies*+
+
+PTP-06, PTP-01
+
++*Priority*+
+
+P2
+
++*Acceptance Criteria*+
+
+* The same four checks used for the baseline are rerun: reconciliation hours (B-02), follow-ups with no date (B-03), re-contacts (B-04) and distinct promise status codes.
+* Results are shown against the baseline for the same period length.
+* Dates in different formats are handled before counting.",,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,CLTBPKH-8,{},,0|i0007z:,,,10005,CLTBPKH-6,Reporting and audit trail,To Do,09/Dec/26 5:31 PM
+RPT-05,CLTBPKH-40,10039,Story,To Do,CLTBPKH,C27-legacy-trust-bank-portal-krzysztof-hajda,software,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,,High,,,,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,09/Dec/26 5:31 PM,09/Dec/26 6:09 PM,09/Dec/26 5:34 PM,,,0,"+*Title*+
+
+Record who created and last changed each promise
+
++*User story*+
+
+As the Finance and Compliance Director (Daniel), I want every promise to show who created it, through which channel, when, its current owner, and who last changed it and when, so that I can check what happened and sign off the interim audit position.
+
++*Business Value*+
+
+Interim audit position the scope accepts (the record's own date, user and owner). Compliance approval is a critical dependency for go-live
+
++*Dependencies*+
+
+PTP-06
+
++*Priority*+
+
+P1
+
++*Acceptance Criteria*+
+
+* Every promise shows its creator, channel (portal or call), the time it was created and its current owner.
+* Every promise shows who last changed it and when. Earlier values are not kept in Phase 1 (RPT-07).
+* Daniel can look up any promise by account reference and see these details without a developer.",,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,CLTBPKH-8,{},,0|i0008d:,,,10005,CLTBPKH-6,Reporting and audit trail,To Do,09/Dec/26 5:31 PM
+RPT-06,CLTBPKH-41,10040,Story,To Do,CLTBPKH,C27-legacy-trust-bank-portal-krzysztof-hajda,software,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,,Medium,,,,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,09/Dec/26 5:31 PM,09/Dec/26 6:10 PM,09/Dec/26 5:34 PM,,,0,"+*Title*+
+
+Compliance view of exits
+
++*User story*+
+
+As the Finance and Compliance Director (Daniel), I want counts of identity failures, flagged accounts and customer-selected dispute, complaint or hardship exits, and of flagged accounts offered the form, so that I can see the controls working and sign off the X2 / X3 exit before wider rollout.
+
++*Business Value*+
+
+Agreed compliance metrics for the pilot (ADKAR mitigation). Evidence for Daniel's sign-off on the X2 / X3 exit
+
++*Dependencies*+
+
+RTE-02, RTE-03, AV-02, RTE-01
+
++*Priority*+
+
+P2
+
++*Acceptance Criteria*+
+
+* Counts are available weekly: identity failures, {{risk_flag}} exits, customer-selected dispute, complaint or hardship exits, other routed cases.
+* ""Flagged accounts offered the form"" is shown, with a target of 0.
+* Each exit can be traced to its case and context pack.
+* Daniel receives the counts weekly and can open any exit's case without a developer.",,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,CLTBPKH-8,{},,0|i0008j:,,,10005,CLTBPKH-6,Reporting and audit trail,To Do,09/Dec/26 5:31 PM
+RPT-07,CLTBPKH-42,10041,Story,To Do,CLTBPKH,C27-legacy-trust-bank-portal-krzysztof-hajda,software,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,,Low,,,,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,09/Dec/26 5:31 PM,09/Dec/26 6:10 PM,09/Dec/26 5:35 PM,,,0,"+*Title*+
+
+One audit trail across both systems
+
++*User story*+
+
+As the Finance and Compliance Director (Daniel), I want a single log of promise and contact events, including every earlier owner, next action, due date and status, across the legacy system and the spreadsheet, so that I do not reconcile two sources to answer an audit question.
+
++*Business Value*+
+
+Removes the gap Compliance flagged (no single audit trail, SN-008). Replaces the interim position in RPT-05
+
++*Dependencies*+
+
+PF-02 (Phase 2), RPT-05
+
++*Priority*+
+
+P3
+
++*Acceptance Criteria*+
+
+* Promise and contact events from both systems appear in one log in time order.
+* Every earlier owner, next action, due date and status of a promise is kept, with who changed it and when.
+* Not built until PF-02.",,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,CLTBPKH-8,{},,0|i0008w:,,,10005,CLTBPKH-6,Reporting and audit trail,To Do,09/Dec/26 5:31 PM
+NFR-01,CLTBPKH-43,10042,Story,To Do,CLTBPKH,C27-legacy-trust-bank-portal-krzysztof-hajda,software,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,,High,,,,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,09/Dec/26 5:36 PM,09/Dec/26 6:10 PM,09/Dec/26 6:10 PM,,,0,"+*Title*+
+
+Write to the legacy system safely
+
++*User story*+
+
+As a team leader, I want a promise written to the legacy system without breaking or duplicating existing records, so that we can trust it and roll back if something goes wrong.
+
++*Business Value*+
+
+Reps were burned by the last update (SN-084). Protects adoption
+
++*Dependencies*+
+
+Legacy system write access, test environment and rollback plan (external dependency, scope section 4)
+
++*Priority*+
+
+P1
+
++*Acceptance Criteria*+
+
+* A failed write leaves no partial or duplicate record, tells the person it was not saved, and flags the case for a rep.
+* The person never sees a confirmation for a promise that was not saved.
+* The change can be switched off and rolled back without losing promises already saved.
+* Existing legacy records are unchanged after the release.",,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,CLTBPKH-8,{},,0|i00091:,,,10006,CLTBPKH-7,Non-functional needs & customer messaging,To Do,09/Dec/26 5:36 PM
+NFR-02,CLTBPKH-44,10043,Story,To Do,CLTBPKH,C27-legacy-trust-bank-portal-krzysztof-hajda,software,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,,Medium,,,,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,09/Dec/26 5:36 PM,09/Dec/26 6:10 PM,09/Dec/26 6:10 PM,,,0,"+*Title*+
+
+Usable by every customer
+
++*User story*+
+
+As a customer using a phone, a tablet or assistive technology, I want to complete the form without help, so that I am not forced back to calling.
+
++*Business Value*+
+
+Customers who cannot self-serve add to call volume
+
++*Dependencies*+
+
+PTP-03
+
++*Priority*+
+
+P2
+
++*Acceptance Criteria*+
+
+* The form can be completed on a phone, a tablet and a desktop browser.
+* The form can be completed using a keyboard only and a screen reader. The standard to meet is TBC with the build team.
+* Error messages say what to change and are not shown by colour alone.",,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,CLTBPKH-8,{},,0|i0009d:,,,10006,CLTBPKH-7,Non-functional needs & customer messaging,To Do,09/Dec/26 5:36 PM
+NFR-03,CLTBPKH-45,10044,Story,To Do,CLTBPKH,C27-legacy-trust-bank-portal-krzysztof-hajda,software,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,,Medium,,,,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,09/Dec/26 5:36 PM,09/Dec/26 6:10 PM,09/Dec/26 5:40 PM,,,0,"+*Title*+
+
+Responsive saves
+
++*User story*+
+
+As a customer or rep, I want a save to finish quickly or tell me it has not, so that I never wonder whether my promise was recorded.
+
++*Business Value*+
+
+Prevents repeat submissions and duplicate records
+
++*Dependencies*+
+
+PTP-06
+
++*Priority*+
+
+P2
+
++*Acceptance Criteria*+
+
+* A save, or a message that it failed, appears within a time agreed with the build team (TBC).
+* Pressing submit twice creates one promise.
+* If the page is slow, the person is told the promise is not yet saved.",,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,CLTBPKH-8,{},,0|i0009h:,,,10006,CLTBPKH-7,Non-functional needs & customer messaging,To Do,09/Dec/26 5:36 PM
+MSG-01,CLTBPKH-51,10050,Story,To Do,CLTBPKH,C27-legacy-trust-bank-portal-krzysztof-hajda,software,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,,Medium,,,,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,09/Dec/26 5:38 PM,09/Dec/26 6:10 PM,09/Dec/26 6:11 PM,,,0,"+*Title*+
+
+Tell me what happens after a failed check
+
++*User story*+
+
+As a customer who failed the identity check, I want to be told plainly what happens next, so that I am not left confused or locked out.
+
++*Business Value*+
+
+Fewer repeat calls from the 13% who fail
+
++*Dependencies*+
+
+AV-01
+
++*Priority*+
+
+P2
+
++*Acceptance Criteria*+
+
+* The message says the check failed, that a representative will contact them, and gives a phone number.
+* It does not say which value was wrong.
+* It does not offer the promise form.",,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,CLTBPKH-8,{},,0|i0009i:,,,10006,CLTBPKH-7,Non-functional needs & customer messaging,To Do,09/Dec/26 5:38 PM
+MSG-02,CLTBPKH-52,10051,Story,To Do,CLTBPKH,C27-legacy-trust-bank-portal-krzysztof-hajda,software,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,,Medium,,,,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,09/Dec/26 5:38 PM,09/Dec/26 6:11 PM,09/Dec/26 5:41 PM,,,0,"+*Title*+
+
+Say ""we can't take that online""
+
++*User story*+
+
+As a customer with a request the portal cannot take, I want a clear message that says so and that a person will deal with it, so that I do not feel ignored.
+
++*Business Value*+
+
+Mitigates the ""hit a case it cannot handle"" risk
+
++*Dependencies*+
+
+RTE-04
+
++*Priority*+
+
+P2
+
++*Acceptance Criteria*+
+
+* The message says the portal cannot take the request and that a representative will deal with it.
+* It does not ask the customer to retype anything.
+* It is the same message for every cause of the ""something else"" route.",,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,CLTBPKH-8,{},,0|i0009q:,,,10006,CLTBPKH-7,Non-functional needs & customer messaging,To Do,09/Dec/26 5:38 PM
+MSG-03,CLTBPKH-53,10052,Story,To Do,CLTBPKH,C27-legacy-trust-bank-portal-krzysztof-hajda,software,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,,Medium,,,,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,09/Dec/26 5:38 PM,09/Dec/26 6:11 PM,09/Dec/26 5:41 PM,,,0,"+*Title*+
+
+Neutral wording for sensitive exits
+
++*User story*+
+
+As a customer who is being passed to a person for a sensitive reason, I want wording that is respectful and does not blame me or reveal an internal flag, so that I stay willing to engage.
+
++*Business Value*+
+
+Avoids a complaint or breach at the most sensitive exit
+
++*Dependencies*+
+
+RTE-03, PTP-02
+
++*Priority*+
+
+P2
+
++*Acceptance Criteria*+
+
+* The wording for flagged and dispute exits does not mention a flag, a risk or vulnerability.
+* It tells the customer what will happen next and by what channel.
+* Compliance has approved the wording before go-live.",,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,CLTBPKH-8,{},,0|i000a5:,,,10006,CLTBPKH-7,Non-functional needs & customer messaging,To Do,09/Dec/26 5:38 PM
+MSG-04,CLTBPKH-54,10053,Story,To Do,CLTBPKH,C27-legacy-trust-bank-portal-krzysztof-hajda,software,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,,Medium,,,,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,09/Dec/26 5:38 PM,09/Dec/26 6:11 PM,09/Dec/26 5:41 PM,,,0,"+*Title*+
+
+Tell me when nothing was saved
+
++*User story*+
+
+As a customer returning after my session timed out, I want to be told nothing was saved and how to start again, so that I do not assume my promise is on record.
+
++*Business Value*+
+
+Prevents false confidence and missed promises
+
++*Dependencies*+
+
+RTE-09
+
++*Priority*+
+
+P2
+
++*Acceptance Criteria*+
+
+* A returning customer sees that the earlier attempt was not saved.
+* The customer can start again or choose ""Talk to a person"".
+* No promise is shown as recorded unless it was saved.",,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,CLTBPKH-8,{},,0|i000ac:,,,10006,CLTBPKH-7,Non-functional needs & customer messaging,To Do,09/Dec/26 5:38 PM
+MSG-05,CLTBPKH-55,10054,Story,To Do,CLTBPKH,C27-legacy-trust-bank-portal-krzysztof-hajda,software,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,,Low,,,,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,09/Dec/26 5:38 PM,09/Dec/26 6:11 PM,09/Dec/26 5:42 PM,,,0,"+*Title*+
+
+Confirm my promise by email
+
++*User story*+
+
+As a customer, I want an email confirming my promise date, so that I have a record outside the portal.
+
++*Business Value*+
+
+Reinforces trust. Scope defers it for time, to be released soon after go-live
+
++*Dependencies*+
+
+PTP-06, VIS-01, RPT-05
+
++*Priority*+
+
+P3
+
++*Acceptance Criteria*+
+
+* The email arrives within a time agreed with Product (TBC) of the save.
+* It shows the promise date and the contact number.
+* If it cannot be sent, the on-screen confirmation stands and the failure is recorded against the promise.",,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,CLTBPKH-8,{},,0|i000aq:,,,10006,CLTBPKH-7,Non-functional needs & customer messaging,To Do,09/Dec/26 5:38 PM
+MSG-06,CLTBPKH-56,10055,Story,To Do,CLTBPKH,C27-legacy-trust-bank-portal-krzysztof-hajda,software,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,,Medium,,,,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,09/Dec/26 5:38 PM,09/Dec/26 6:11 PM,09/Dec/26 5:42 PM,,,0,"+*Title*+
+
+Know the portal exists
+
++*User story*+
+
+As a customer contacted by Legacy Trust about a debt, I want to be told I can record a promise online and reach a person from the form, so that I use the portal.
+
++*Business Value*+
+
+Awareness is Low (SN-017). About 40% want control (SN-099)
+
++*Dependencies*+
+
+AV-01, RTE-06
+
++*Priority*+
+
+P2
+
++*Acceptance Criteria*+
+
+* Customer contact about a debt mentions the online option and the ""talk to a person"" option.
+* Wording is agreed with Compliance.
+* Share of promises arriving through the portal is reported in the pilot (RPT-03).",,Krzysztof Hajda,712020:db54c4f6-a553-4b32-b818-4ea9746bdf56,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,CLTBPKH-8,{},,0|i000aw:,,,10006,CLTBPKH-7,Non-functional needs & customer messaging,To Do,09/Dec/26 5:38 PM

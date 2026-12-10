@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>What would you like to do?</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><strong>Legacy Trust: Smart-Recovery</strong><a href="index.html">Landing page</a></header>
+<div class="wrap">
+<main>
+  <span class="badge b1b">Phase 1b: customer portal</span>
+  <h1>What would you like to do?</h1>
+  <p>Account SR-1001</p>
+  <a class="btn" href="promise.html">I want to say when I will pay</a>
+  <a class="btn secondary" href="routed.html?t=dispute">Dispute, complaint or hardship</a>
+  <a class="btn secondary" href="routed.html?t=else">Something else</a>
+</main>
+<aside class="note">
+  <h2>Annotation: Choose next action</h2>
+  <dl>
+    <dt>Story IDs</dt>
+    <dd>PTP-02 (CLTBPKH-19), RTE-03 (CLTBPKH-28), RTE-04 (CLTBPKH-29). Map steps G3, G4.</dd>
+    <dt>Key data shown</dt>
+    <dd>Account reference and three fixed options. None is free text.</dd>
+    <dt>Rule</dt>
+    <dd>Only reachable after the identity check and the risk_flag screen. The payment-plan option is not offered: SS-04 plan selection is excluded from Phase 1.</dd>
+    <dt>Next step</dt>
+    <dd>"Say when I will pay" opens the date step (Promise to pay).</dd>
+    <dt>Branch outcome</dt>
+    <dd>"Dispute, complaint or hardship": no promise saved, rep-led (X3, RTE-03). "Something else": "we can't take that online" and a rep case (X4a, RTE-04).</dd>
+  </dl>
+</aside>
+</div>
+</body>
+</html>

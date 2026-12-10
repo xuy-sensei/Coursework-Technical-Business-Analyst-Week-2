@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Account confirmed</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><strong>Legacy Trust: Smart-Recovery</strong><a href="index.html">Landing page</a></header>
+<div class="wrap">
+<main>
+  <span class="badge b1b">Phase 1b: customer portal</span>
+  <h1>Account confirmed</h1>
+  <div class="ok">Thank you. We have confirmed your identity.</div>
+  <table>
+    <tr><th>Account reference</th><td>SR-1001</td></tr>
+  </table>
+  <p>The check on the account runs automatically before the next screen.</p>
+  <div class="decision">
+    <h2>Decision point: risk_flag screen (G2)</h2>
+    <a class="btn" href="choose.html">Continue: risk_flag = N</a>
+    <a class="btn sim" href="routed.html?t=flag">Simulate: risk_flag = Y (or cannot be read)</a>
+  </div>
+</main>
+<aside class="note">
+  <h2>Annotation: Account summary (minimal "account confirmed")</h2>
+  <dl>
+    <dt>Story IDs</dt>
+    <dd>AV-01 (CLTBPKH-10) leads here; RTE-02 (CLTBPKH-27) is the screen. Map steps S4, G2. This is not VIS-04 (balance and status, Phase 2, out of scope).</dd>
+    <dt>Key data shown</dt>
+    <dd>Account reference only. No balance and no status, by decision. The flag result is never shown to the customer.</dd>
+    <dt>Rule</dt>
+    <dd>No account with risk_flag = Y is offered the promise form (target 0 of 519 flagged accounts). If the value cannot be read, the account is treated as flagged. Depends on risk_flag being accurate enough (A7).</dd>
+    <dt>Next step</dt>
+    <dd>risk_flag = N: Choose next action.</dd>
+    <dt>Branch outcome</dt>
+    <dd>risk_flag = Y or unreadable: no form, rep-led case with neutral wording (RTE-03, MSG-03). Goes to Routed to a representative (flagged account).</dd>
+  </dl>
+</aside>
+</div>
+</body>
+</html>

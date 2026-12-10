@@ -1,0 +1,30 @@
+/* Smart-Recovery prototype: structure and flow only, not visual polish. */
+* { box-sizing: border-box; }
+body { font-family: Arial, Helvetica, sans-serif; margin: 0; color: #222; background: #f4f4f4; }
+header { background: #1d3557; color: #fff; padding: 12px 24px; display: flex; justify-content: space-between; align-items: center; }
+header a { color: #fff; }
+.wrap { display: flex; gap: 24px; padding: 24px; align-items: flex-start; flex-wrap: wrap; }
+main { flex: 2; min-width: 320px; background: #fff; border: 1px solid #ccc; padding: 24px; }
+aside.note { flex: 1; min-width: 300px; background: #fffbe6; border: 1px dashed #b59a00; padding: 16px; font-size: 14px; }
+aside.note h2 { margin-top: 0; font-size: 16px; }
+aside.note dt { font-weight: bold; margin-top: 8px; }
+aside.note dd { margin: 2px 0 0 0; }
+h1 { margin-top: 0; font-size: 22px; }
+label { display: block; margin: 12px 0 4px; font-weight: bold; }
+input[type=text], input[type=date] { padding: 8px; width: 100%; max-width: 320px; }
+.btn { display: inline-block; padding: 10px 16px; margin: 8px 8px 0 0; border: 1px solid #1d3557; background: #1d3557; color: #fff; text-decoration: none; font-size: 15px; cursor: pointer; }
+.btn.secondary { background: #fff; color: #1d3557; }
+.btn.sim { background: #fff3e0; color: #7a4a00; border: 1px dashed #c77700; }
+.decision { margin-top: 24px; padding: 12px; border: 1px dashed #c77700; background: #fff8ee; }
+.decision h2 { font-size: 14px; margin: 0 0 4px; color: #7a4a00; }
+.error { background: #fde8e8; border: 1px solid #c0392b; color: #7b1d12; padding: 10px; margin: 12px 0; }
+.error[hidden], [hidden] { display: none !important; }
+.ok { background: #e6f4ea; border: 1px solid #2e7d32; padding: 10px; margin: 12px 0; }
+.badge { display: inline-block; padding: 3px 8px; font-size: 12px; font-weight: bold; border-radius: 3px; }
+.b1 { background: #cdeee8; color: #0b5345; }
+.b1b { background: #e6d9f5; color: #4a2a75; }
+table { border-collapse: collapse; margin: 12px 0; }
+td, th { border: 1px solid #bbb; padding: 6px 10px; text-align: left; font-size: 14px; }
+.internal { border: 2px dashed #777; padding: 12px; margin-top: 20px; background: #fafafa; }
+.internal h2 { font-size: 14px; margin-top: 0; }
+.opt { display: block; margin: 8px 0; }

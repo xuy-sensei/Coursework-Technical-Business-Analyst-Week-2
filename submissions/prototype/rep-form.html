@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rep promise form</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><strong>Legacy Trust: Smart-Recovery (rep)</strong><a href="rep-start.html">Rep entry start</a></header>
+<div class="wrap">
+<main>
+  <span class="badge b1">Phase 1: rep-entered promise capture</span>
+  <h1>Record the promise</h1>
+  <table>
+    <tr><th>Account reference</th><td>SR-1001</td></tr>
+    <tr><th>risk_flag screen</th><td>Passed (N). Form opened.</td></tr>
+    <tr><th>Channel</th><td>Phone</td></tr>
+  </table>
+  <div class="error" data-e="window" hidden>Not saved. That date is outside the allowed window. Enter another date. (Window TBC, A3.)</div>
+  <form action="rep-confirmation.html" data-check novalidate>
+    <div class="error" data-missing hidden></div>
+    <label for="d">Promise date</label>
+    <input id="d" type="date" name="date" data-need="Enter the promise date.">
+    <label for="o">Owner</label>
+    <input id="o" type="text" name="owner" data-need="Name an owner.">
+    <label for="a">Next action</label>
+    <input id="a" type="text" name="action" data-need="Enter the next action.">
+    <label for="u">Next action due date</label>
+    <input id="u" type="date" name="due" data-need="Enter the due date.">
+    <button class="btn" type="submit">Save promise</button>
+    <a class="btn secondary" href="rep-exit.html?t=dispute">Dispute, complaint or hardship</a>
+  </form>
+  <div class="decision">
+    <h2>Decision points (prototype buttons stand in for checks)</h2>
+    <p>Save with a field empty to see "no date, no save" and the owner, action and due date rule.</p>
+    <a class="btn sim" href="rep-form.html?e=window">Simulate: date outside the allowed window</a>
+    <a class="btn sim" href="rep-exit.html?t=flag">Simulate: risk_flag = Y when the form opens</a>
+  </div>
+</main>
+<aside class="note">
+  <h2>Annotation: Promise-to-pay form (rep)</h2>
+  <dl>
+    <dt>Story IDs</dt>
+    <dd>PTP-04 (CLTBPKH-21), PTP-05 (22), PTP-07 (24), RTE-02 (27), RTE-03 (28). Map steps S4, G2, G3, S6, S7, S8.</dd>
+    <dt>Key data shown</dt>
+    <dd>Account reference, risk_flag result, channel, and fields for promise date, owner, next action and due date.</dd>
+    <dt>Rule</dt>
+    <dd>The form opens only after the risk_flag screen. No date, no save: the rep sees why. A promise cannot be saved without owner, next action and due date. A date outside the allowed window is rejected (window TBC, A3). Dates are stored in one format and the account must exist. "Dispute, complaint or hardship" is a visible option, not free text.</dd>
+    <dt>Next step</dt>
+    <dd>All fields valid: Rep confirmation.</dd>
+    <dt>Branch outcome</dt>
+    <dd>Missing field or bad date: error on this screen, nothing saved. Date outside window: returns to this form (Phase 1 does not use the X4b exit). risk_flag = Y or option selected: Rep exit, no promise saved.</dd>
+  </dl>
+</aside>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

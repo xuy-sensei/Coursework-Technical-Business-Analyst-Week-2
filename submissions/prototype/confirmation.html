@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Promise recorded</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><strong>Legacy Trust: Smart-Recovery</strong><a href="index.html">Landing page</a></header>
+<div class="wrap">
+<main>
+  <span class="badge b1b">Phase 1b: customer portal</span>
+  <h1>Your promise is recorded</h1>
+  <div class="ok">Saved. You told us you will pay on the date below.</div>
+  <table>
+    <tr><th>Account reference</th><td>SR-1001</td></tr>
+    <tr><th>Promise date</th><td>The date you entered, shown in full</td></tr>
+  </table>
+  <p>If you need to speak to a person, call the number on your letter.</p>
+  <a class="btn secondary" href="index.html">Back to the landing page</a>
+</main>
+<aside class="note">
+  <h2>Annotation: Confirmation</h2>
+  <dl>
+    <dt>Story IDs</dt>
+    <dd>VIS-01 (CLTBPKH-14), PTP-06 (CLTBPKH-23), PTP-07 (CLTBPKH-24). Map steps S8, S10, E1.</dd>
+    <dt>Key data shown</dt>
+    <dd>Promise date and account reference, plus how to reach a person.</dd>
+    <dt>Rule</dt>
+    <dd>Shown only after the promise is saved, in the same session. The promise is written once to the legacy system and the spreadsheet is fed from it. A failed write saves nothing, tells the person, and flags the case (NFR-01, CLTBPKH-43). Email confirmation is deferred (MSG-05).</dd>
+    <dt>Next step</dt>
+    <dd>End of the main path. The promise has a named owner, next action and due date, and is followed up (E1). Phone number is a placeholder.</dd>
+    <dt>Branch outcome</dt>
+    <dd>None on this screen. If the save had failed the customer would see "not saved" and what to do next instead.</dd>
+  </dl>
+</aside>
+</div>
+</body>
+</html>

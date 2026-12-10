@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rep: handled rep-led</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><strong>Legacy Trust: Smart-Recovery (rep)</strong><a href="rep-start.html">Rep entry start</a></header>
+<div class="wrap">
+<main>
+  <span class="badge b1">Phase 1: rep-entered promise capture</span>
+  <section data-t="flag">
+    <h1>This account is handled rep-led</h1>
+    <p>The promise form was not opened for this account.</p>
+  </section>
+  <section data-t="dispute">
+    <h1>Handled rep-led</h1>
+    <p>You selected "Dispute, complaint or hardship". No promise was saved.</p>
+  </section>
+  <table>
+    <tr><th>Account reference</th><td>SR-1001</td></tr>
+    <tr><th>Trigger recorded</th><td>
+      <span data-t="flag">risk_flag = Y (or unreadable)</span>
+      <span data-t="dispute">Option selected: Dispute, complaint or hardship</span>
+    </td></tr>
+    <tr><th>Rep / time</th><td>The rep / time of exit</td></tr>
+  </table>
+  <p>Handling after the exit is a separate process, outside Phase 1.</p>
+  <a class="btn secondary" href="rep-start.html">Take another call</a>
+</main>
+<aside class="note">
+  <h2>Annotation: Rep exit (exception path, flagged or dispute)</h2>
+  <dl>
+    <dt>Story IDs</dt>
+    <dd>RTE-02 (CLTBPKH-27), RTE-03 (CLTBPKH-28). Map steps G2, G3, X2, X3.</dd>
+    <dt>Key data shown</dt>
+    <dd>Account reference, the trigger (flag or selected option), the rep and the time.</dd>
+    <dt>Rule</dt>
+    <dd>A flagged account never opens the promise form and no promise is saved. Selecting "Dispute, complaint or hardship" saves no promise and marks the case rep-led. Each exit is recorded with trigger, rep and time so Compliance can count them. If risk_flag cannot be read, the account is treated as flagged.</dd>
+    <dt>Next step</dt>
+    <dd>The case stays rep-led. Hardship and specialist handling is not mapped.</dd>
+    <dt>Branch outcome</dt>
+    <dd>Two variants: flagged account (system trigger, X2) and selected option (X3). Both feed the "cases routed rep-led" figure in the weekly rep summary (RPT-01).</dd>
+  </dl>
+</aside>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

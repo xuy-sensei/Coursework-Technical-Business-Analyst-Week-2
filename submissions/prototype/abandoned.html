@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Nothing was saved</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><strong>Legacy Trust: Smart-Recovery</strong><a href="index.html">Landing page</a></header>
+<div class="wrap">
+<main>
+  <span class="badge b1b">Phase 1b: customer portal</span>
+  <h1>Nothing was saved</h1>
+  <p>Your session timed out before you finished. No promise has been recorded.</p>
+  <a class="btn" href="verify.html">Start again</a>
+  <a class="btn secondary" href="routed.html?t=person">Talk to a person</a>
+
+  <div class="internal">
+    <h2>Internal view: abandonment log (not shown to the customer)</h2>
+    <table>
+      <tr><th>Account</th><td>SR-1001</td></tr>
+      <tr><th>Step reached</th><td>Promise to pay</td></tr>
+      <tr><th>Time</th><td>Time of last activity</td></tr>
+      <tr><th>Saved</th><td>Nothing. Unsaved form discarded</td></tr>
+    </table>
+  </div>
+</main>
+<aside class="note">
+  <h2>Annotation: Abandoned journey (exception path)</h2>
+  <dl>
+    <dt>Story IDs</dt>
+    <dd>RTE-09 (CLTBPKH-35), MSG-04 (CLTBPKH-54). Map step X6.</dd>
+    <dt>Key data shown</dt>
+    <dd>Customer: "nothing was saved". Internal log: step reached and time.</dd>
+    <dt>Rule</dt>
+    <dd>After the inactivity time (A4, TBC, not invented here) the unsaved form is discarded and nothing is saved. The attempt is logged with the step reached. No rep case is created and no reminder is sent (email is deferred). No promise is shown as recorded unless it was saved.</dd>
+    <dt>Next step</dt>
+    <dd>The customer starts again (Identity verification) or chooses "Talk to a person".</dd>
+    <dt>Branch outcome</dt>
+    <dd>"Start again": back to Identity verification. "Talk to a person": Routed (talk to a person). The abandonment count by step is a later report (RPT-02).</dd>
+  </dl>
+</aside>
+</div>
+</body>
+</html>

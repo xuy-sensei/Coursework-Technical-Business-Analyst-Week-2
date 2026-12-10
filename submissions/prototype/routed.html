@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>A representative will deal with this</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><strong>Legacy Trust: Smart-Recovery</strong><a href="index.html">Landing page</a></header>
+<div class="wrap">
+<main>
+  <span class="badge b1b">Phase 1b: customer portal</span>
+
+  <section data-t="identity">
+    <h1>We could not confirm your details</h1>
+    <p>A representative will contact you. You can also call the number on your letter. You do not need to start again.</p>
+  </section>
+  <section data-t="flag">
+    <h1>A representative will help you with this</h1>
+    <p>A member of our team will contact you about your account and tell you what happens next.</p>
+  </section>
+  <section data-t="dispute">
+    <h1>A representative will help you with this</h1>
+    <p>Thank you for telling us. A member of our team will contact you and tell you what happens next. No promise has been recorded.</p>
+  </section>
+  <section data-t="else">
+    <h1>We can't take that online</h1>
+    <p>The portal cannot take this request. A representative will deal with it. You do not need to retype anything.</p>
+  </section>
+  <section data-t="window">
+    <h1>A representative will take your date</h1>
+    <p>We cannot save that date online. A representative will contact you to agree it. Nothing has been saved yet.</p>
+  </section>
+  <section data-t="person">
+    <h1>A representative will contact you</h1>
+    <p>You have left self-service. Anything you entered has not been saved. A representative will contact you.</p>
+  </section>
+
+  <div class="internal">
+    <h2>Internal view: rep case with context pack (what the representative receives, never shown to the customer)</h2>
+    <table>
+      <tr><th>Account</th><td>SR-1001</td></tr>
+      <tr><th>Trigger</th><td>
+        <span data-t="identity">X1: identity check failed (twice)</span>
+        <span data-t="flag">X2: risk_flag = Y (or unreadable)</span>
+        <span data-t="dispute">X3: customer selected "Dispute, complaint or hardship"</span>
+        <span data-t="else">X4a: customer chose "Something else"</span>
+        <span data-t="window">X4b: date outside the allowed window</span>
+        <span data-t="person">X4c: customer pressed "Talk to a person"</span>
+      </td></tr>
+      <tr><th>What was entered</th><td>
+        <span data-t="identity">Reference and identifier (identifier not stored)</span>
+        <span data-t="flag">Nothing</span>
+        <span data-t="dispute">Option selected</span>
+        <span data-t="else">Option selected</span>
+        <span data-t="window">The date entered</span>
+        <span data-t="person">Discarded, not saved</span>
+      </td></tr>
+      <tr><th>Step reached</th><td>
+        <span data-t="identity">Identity verification, attempt 2</span>
+        <span data-t="flag">Account confirmed (risk_flag screen)</span>
+        <span data-t="dispute">Choose next action</span>
+        <span data-t="else">Choose next action</span>
+        <span data-t="window">Promise to pay</span>
+        <span data-t="person">Promise to pay</span>
+      </td></tr>
+      <tr><th>Channel / time</th><td>Portal / time of routing</td></tr>
+      <tr><th>risk_flag</th><td>
+        <span data-t="flag">Y or unreadable</span>
+        <span data-t="identity">Not yet screened</span>
+        <span data-t="dispute">N</span>
+        <span data-t="else">N</span>
+        <span data-t="window">N</span>
+        <span data-t="person">N</span>
+      </td></tr>
+    </table>
+    <p>
+      <span data-t="identity">The rep verifies the customer (method TBC, A2). If verified, a genuine promise rejoins through the rep form with the same risk_flag screen and "no date, no save" rule. If not verified, no promise is saved and the case stays with the rep.</span>
+      <span data-t="flag">Rep-led. The promise form is never opened.</span>
+      <span data-t="dispute">Rep-led. The promise form is never opened.</span>
+      <span data-t="else">Rep takes the case. No promise is saved from this path.</span>
+      <span data-t="window">The rep can record a promise only through the standard rep form.</span>
+      <span data-t="person">Rep takes the case with the step reached.</span>
+    </p>
+  </div>
+  <p><a class="btn secondary" href="index.html">Back to the landing page</a></p>
+</main>
+<aside class="note">
+  <h2>Annotation: Routed to a representative / unsupported case (exception paths)</h2>
+  <dl>
+    <dt>Story IDs</dt>
+    <dd>RTE-01 (CLTBPKH-26) context pack; AV-02 (CLTBPKH-11) identity; RTE-02 (27) and RTE-03 (28) flagged and dispute; RTE-04 (29) something else; RTE-05 (30) date outside window; RTE-06 (31) talk to a person; MSG-01 (51), MSG-02 (52), MSG-03 (53) wording.</dd>
+    <dt>Key data shown</dt>
+    <dd>Customer sees a short message only. The dashed internal view shows the context pack: account, trigger, what was entered, step reached, channel, time, risk_flag.</dd>
+    <dt>Rule</dt>
+    <dd>Every routed case has a context pack, and the rep never asks for what is in it. If part is missing, the case is still created and the item shows as missing. No promise is saved on these paths. Flagged and dispute wording must not mention a flag, risk or vulnerability, and Compliance approves it before go-live. Exits are recorded with trigger, rep and time so Compliance can count them.</dd>
+    <dt>Next step</dt>
+    <dd>A representative takes the case. Handling after the exit (hardship, specialist) is a separate, unmapped process.</dd>
+    <dt>Branch outcome</dt>
+    <dd>Six variants, one per trigger, reached from Identity retry, Account confirmed, Choose next action and Promise to pay. Identity-failed cases can rejoin the main path through the rep form after the rep verifies.</dd>
+  </dl>
+</aside>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
