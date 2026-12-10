@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rep sign-in</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-role="rep" data-clear="rep">
+<header><strong>Legacy Trust: Smart-Recovery (rep)</strong><a href="index.html">Customer portal (Phase 1b)</a></header>
+<div class="wrap">
+<main>
+  <span class="badge b1b">Phase 1b: representative identity check</span>
+  <h1>Representative sign-in</h1>
+  <form data-check data-handler="rep-login" novalidate>
+    <div class="error" data-missing hidden></div>
+    <div class="error" data-fail hidden></div>
+    <label for="s">Staff ID</label>
+    <input id="s" type="text" name="staff" autocomplete="off" data-need="Enter your staff ID.">
+    <label for="p">Password</label>
+    <input id="p" type="password" name="password" autocomplete="off" data-need="Enter your password.">
+    <button class="btn" type="submit">Sign in</button>
+  </form>
+  <p><a href="rep-login.html" data-reset-link>Reset demo data</a> (clears the history, login attempts and saved promises for this tab)</p>
+</main>
+<aside class="note">
+  <h2>Annotation: Representative sign-in</h2>
+  <dl>
+    <dt>Story IDs</dt>
+    <dd>No story yet. Left blank on purpose: no story covers rep sign-in. The caller check that follows is AV-03 (CLTBPKH-12).</dd>
+    <dt>Key data shown</dt>
+    <dd>Staff ID and password. Fake demo values only.</dd>
+    <dt>Rule</dt>
+    <dd>A rep must sign in before any account or form opens, so every promise, history entry and exit carries a named rep (RPT-05). The real sign-in comes from the legacy system and is not designed here. Lock-out and password rules are not defined.</dd>
+    <dt>Next step</dt>
+    <dd>Success: Caller verification (rep entry start).</dd>
+    <dt>Branch outcome</dt>
+    <dd>Failure: an error on this screen. The error does not say which value was wrong.</dd>
+  </dl>
+  <div class="testlogins" data-testlogins="rep"></div>
+</aside>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

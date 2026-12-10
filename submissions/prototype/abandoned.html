@@ -5,7 +5,7 @@
 <title>Nothing was saved</title>
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body data-role="customer" data-log="abandoned">
 <header><strong>Legacy Trust: Smart-Recovery</strong><a href="index.html">Landing page</a></header>
 <div class="wrap">
 <main>
@@ -18,7 +18,7 @@
   <div class="internal">
     <h2>Internal view: abandonment log (not shown to the customer)</h2>
     <table>
-      <tr><th>Account</th><td>SR-1001</td></tr>
+      <tr><th>Account</th><td data-fill="acct"></td></tr>
       <tr><th>Step reached</th><td>Promise to pay</td></tr>
       <tr><th>Time</th><td>Time of last activity</td></tr>
       <tr><th>Saved</th><td>Nothing. Unsaved form discarded</td></tr>
@@ -41,5 +41,6 @@
   </dl>
 </aside>
 </div>
+<script src="script.js"></script>
 </body>
 </html>

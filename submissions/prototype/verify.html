@@ -5,22 +5,21 @@
 <title>Confirm who you are</title>
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body data-role="customer" data-attempt="1" data-clear="customer">
 <header><strong>Legacy Trust: Smart-Recovery</strong><a href="index.html">Landing page</a></header>
 <div class="wrap">
 <main>
   <span class="badge b1b">Phase 1b: customer portal</span>
   <h1>Confirm who you are</h1>
   <p><strong>Attempt 1 of 2</strong></p>
-  <label>Account reference</label>
-  <input type="text" value="SR-1001" readonly>
-  <label>One identifier (demo value: any text)</label>
-  <input type="text" value="demo-identifier" readonly>
-  <div class="decision">
-    <h2>Decision point: do the two values match? (prototype buttons stand in for the check)</h2>
-    <a class="btn" href="account.html">Submit: values match</a>
-    <a class="btn sim" href="verify-retry.html">Simulate: values do not match</a>
-  </div>
+  <form data-check data-handler="customer-login" novalidate>
+    <div class="error" data-missing hidden></div>
+    <label for="ref">Account reference</label>
+    <input id="ref" type="text" name="ref" autocomplete="off" data-need="Enter your account reference.">
+    <label for="dob">Date of birth</label>
+    <input id="dob" type="date" name="dob" data-need="Enter your date of birth.">
+    <button class="btn" type="submit">Confirm</button>
+  </form>
   <p><a href="index.html">Back</a></p>
 </main>
 <aside class="note">
@@ -29,15 +28,17 @@
     <dt>Story IDs</dt>
     <dd>AV-01 (CLTBPKH-10). Map steps S2, S3, G1.</dd>
     <dt>Key data shown</dt>
-    <dd>Account reference and one identifier. Fake demo values only.</dd>
+    <dd>Account reference and date of birth. Fake demo values only.</dd>
     <dt>Rule</dt>
-    <dd>Matching reference and identifier moves on to the risk_flag screen. Two tries only. Not live until Daniel signs off the check as the control (A1). The identifier is never stored in the log.</dd>
+    <dd>Matching reference and date of birth moves on, and the risk_flag screen runs automatically. Two tries only, and the count survives a refresh. Not live until Daniel signs off the check as the control (A1). The date of birth is never stored in the log.</dd>
     <dt>Next step</dt>
-    <dd>Match: Account confirmed (risk_flag screen).</dd>
+    <dd>Match, risk_flag N: Account summary. Match, risk_flag Y: Routed (flagged account).</dd>
     <dt>Branch outcome</dt>
-    <dd>No match: attempt 2 of 2 (Identity verification, retry). The error does not say which value was wrong.</dd>
+    <dd>No match: attempt 2 of 2 (Identity verification, retry), and the failed login is added to the interaction history. The error does not say which value was wrong.</dd>
   </dl>
+  <div class="testlogins" data-testlogins="customer"></div>
 </aside>
 </div>
+<script src="script.js"></script>
 </body>
 </html>

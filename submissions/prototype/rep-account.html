@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rep: account summary</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-role="rep" data-need="repAcct">
+<header><strong>Legacy Trust: Smart-Recovery (rep)</strong><a href="rep-start.html">Rep entry start</a></header>
+<div class="wrap">
+<main>
+  <span class="badge b1b">Phase 1b: account summary and history for reps</span>
+  <h1>Account summary</h1>
+  <div class="ok">Caller verified.</div>
+  <div id="summary"></div>
+
+  <div class="section-box">
+    <h2>Interaction history</h2>
+    <div id="history"></div>
+  </div>
+
+  <div class="decision">
+    <h2>Next (the risk_flag screen runs when the form opens)</h2>
+    <a class="btn" href="rep-form.html">Open the promise form</a>
+  </div>
+</main>
+<aside class="note">
+  <h2>Annotation: Account summary (rep)</h2>
+  <dl>
+    <dt>Story IDs</dt>
+    <dd>VIS-03 (CLTBPKH-16) read-only contact history. AV-04 (CLTBPKH-13): the rep sees the failed portal logins and the context pack before the form. AV-03 (CLTBPKH-12) leads here. Balance, due date and last allowed promise date for reps: no story yet, left blank.</dd>
+    <dt>Key data shown</dt>
+    <dd>Outstanding balance, payment due date, last allowed date for a promise to pay, status, risk_flag, and the interaction history: logins (including failed ones), context packs sent, caller verification, promises and plan choices.</dd>
+    <dt>Rule</dt>
+    <dd>Opens only after the caller is verified. The history is read-only and is the same list the customer sees on the portal. The rep does not re-ask for anything shown here. risk_flag is shown to the rep only, never to the customer. An account with risk_flag = Y does not open the promise form (RTE-02, RTE-03).</dd>
+    <dt>Next step</dt>
+    <dd>Open the promise form (rep form).</dd>
+    <dt>Branch outcome</dt>
+    <dd>risk_flag = Y: the form does not open and the rep goes to Rep exit (flagged account). Try SR-1002.</dd>
+  </dl>
+  <div class="testlogins" data-testlogins="customer"></div>
+</aside>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

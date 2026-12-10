@@ -5,7 +5,7 @@
 <title>A representative will deal with this</title>
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body data-role="customer" data-log="routed">
 <header><strong>Legacy Trust: Smart-Recovery</strong><a href="index.html">Landing page</a></header>
 <div class="wrap">
 <main>
@@ -39,7 +39,7 @@
   <div class="internal">
     <h2>Internal view: rep case with context pack (what the representative receives, never shown to the customer)</h2>
     <table>
-      <tr><th>Account</th><td>SR-1001</td></tr>
+      <tr><th>Account</th><td data-fill="acct"></td></tr>
       <tr><th>Trigger</th><td>
         <span data-t="identity">X1: identity check failed (twice)</span>
         <span data-t="flag">X2: risk_flag = Y (or unreadable)</span>
@@ -49,7 +49,7 @@
         <span data-t="person">X4c: customer pressed "Talk to a person"</span>
       </td></tr>
       <tr><th>What was entered</th><td>
-        <span data-t="identity">Reference and identifier (identifier not stored)</span>
+        <span data-t="identity">Account reference and date of birth (date of birth not stored)</span>
         <span data-t="flag">Nothing</span>
         <span data-t="dispute">Option selected</span>
         <span data-t="else">Option selected</span>
@@ -93,7 +93,7 @@
     <dt>Key data shown</dt>
     <dd>Customer sees a short message only. The dashed internal view shows the context pack: account, trigger, what was entered, step reached, channel, time, risk_flag.</dd>
     <dt>Rule</dt>
-    <dd>Every routed case has a context pack, and the rep never asks for what is in it. If part is missing, the case is still created and the item shows as missing. No promise is saved on these paths. Flagged and dispute wording must not mention a flag, risk or vulnerability, and Compliance approves it before go-live. Exits are recorded with trigger, rep and time so Compliance can count them.</dd>
+    <dd>Every routed case has a context pack, and the rep never asks for what is in it. Sending the pack is added to the account's interaction history, which the rep sees when they open the account (VIS-03). If part is missing, the case is still created and the item shows as missing. No promise is saved on these paths. Flagged and dispute wording must not mention a flag, risk or vulnerability, and Compliance approves it before go-live, so the history entry for those cases is neutral. Exits are recorded with trigger, rep and time so Compliance can count them.</dd>
     <dt>Next step</dt>
     <dd>A representative takes the case. Handling after the exit (hardship, specialist) is a separate, unmapped process.</dd>
     <dt>Branch outcome</dt>

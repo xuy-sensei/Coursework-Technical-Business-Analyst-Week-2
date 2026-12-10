@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Payment plan chosen</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-role="customer" data-need="customer">
+<header><strong>Legacy Trust: Smart-Recovery</strong><a href="index.html">Sign out</a></header>
+<div class="wrap">
+<main>
+  <span class="badge b1b">Phase 1b: customer portal</span>
+  <h1>Your payment plan is recorded</h1>
+  <div class="ok">Saved. You chose the plan below.</div>
+  <table>
+    <tr><th>Account reference</th><td data-fill="acct"></td></tr>
+    <tr><th>Plan</th><td data-fill="plan"></td></tr>
+  </table>
+  <p>This choice is now in your history with us.</p>
+  <h2>Your history with us</h2>
+  <div id="history"></div>
+  <a class="btn" href="account.html">Back to my account</a>
+</main>
+<aside class="note">
+  <h2>Annotation: Payment plan confirmation</h2>
+  <dl>
+    <dt>Story IDs</dt>
+    <dd>No story yet (SS-04 plan selection is an opportunity, not a story; eligibility rule PF-05 undefined). Left blank on purpose.</dd>
+    <dt>Key data shown</dt>
+    <dd>Account reference, chosen plan and monthly amount, and the updated interaction history.</dd>
+    <dt>Rule</dt>
+    <dd>Only accounts with risk_flag = N reach the plan dropdown. The choice is logged in the history with time and channel. Demo only: no fees, interest, affordability check or Compliance screening, all of which SS-04 needs first.</dd>
+    <dt>Next step</dt>
+    <dd>Back to the account summary, where the status now shows the plan.</dd>
+    <dt>Branch outcome</dt>
+    <dd>None on this screen.</dd>
+  </dl>
+</aside>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

@@ -5,25 +5,24 @@
 <title>Your promise date</title>
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body data-role="customer" data-need="customer">
 <header><strong>Legacy Trust: Smart-Recovery</strong><a href="index.html">Landing page</a></header>
 <div class="wrap">
 <main>
   <span class="badge b1b">Phase 1b: customer portal</span>
   <h1>Your promise date</h1>
-  <p>Account SR-1001</p>
-  <form action="confirmation.html" data-check novalidate>
+  <p>Account <span data-fill="acct"></span>. The last date we can take a promise for is <strong data-fill="last"></strong>.</p>
+  <form data-check data-handler="promise" novalidate>
     <div class="error" data-missing hidden></div>
     <label for="d">The date you will pay</label>
-    <input id="d" type="date" name="date" data-need="Enter the date you will pay. A promise cannot be saved without a date.">
+    <input id="d" type="date" name="date" data-window data-need="Enter the date you will pay. A promise cannot be saved without a date.">
     <p>You will see the date in full before it is saved.</p>
     <button class="btn" type="submit">Save my promise</button>
     <a class="btn secondary" href="routed.html?t=person">Talk to a person</a>
   </form>
   <div class="decision">
-    <h2>Decision points (prototype buttons stand in for checks and events)</h2>
-    <p>Save with the date empty to see "no date, no save".</p>
-    <a class="btn sim" href="routed.html?t=window">Simulate: date outside the allowed window</a>
+    <h2>Decision points (prototype buttons stand in for events)</h2>
+    <p>Save with the date empty to see "no date, no save". Enter a date after the last allowed date to see the window exit.</p>
     <a class="btn sim" href="abandoned.html">Simulate: customer leaves part-way</a>
   </div>
 </main>
@@ -33,16 +32,17 @@
     <dt>Story IDs</dt>
     <dd>PTP-03 (CLTBPKH-20), PTP-05 (CLTBPKH-22), RTE-05 (CLTBPKH-30), RTE-06 (CLTBPKH-31), RTE-09 (CLTBPKH-35). Map steps S6, S7, G5, X4b, X4c, X6.</dd>
     <dt>Key data shown</dt>
-    <dd>Account reference, one date field, and a "Talk to a person" option on the form.</dd>
+    <dd>Account reference, the last allowed promise date, one date field, and a "Talk to a person" option on the form.</dd>
     <dt>Rule</dt>
-    <dd>No date, no save: the person sees why and stays on the form (try it). A date outside the allowed window is not saved and a rep takes it. The window is not defined (A3, TBC), so no number is used. Same fields and rules as the rep form. "Talk to a person" is visible on every step.</dd>
+    <dd>No date, no save: the person sees why and stays on the form (try it). A date after the account's last allowed date, or in the past, is not saved and a rep takes it. The last allowed date is a demo value per account, the real window is not defined (A3, TBC). Same fields and rules as the rep form. "Talk to a person" is visible on every step.</dd>
     <dt>Next step</dt>
-    <dd>Valid date: Confirmation. Saved once, owner assigned by a rule still undefined (A5, PTP-07).</dd>
+    <dd>Valid date: Confirmation, and the promise is added to the interaction history. Saved once, owner assigned by a rule still undefined (A5, PTP-07).</dd>
     <dt>Branch outcome</dt>
     <dd>Empty date: error on this screen. Outside window: Routed (date outside window). "Talk to a person": Routed (talk to a person), unsaved entries discarded. Inactivity (timeout TBC, A4): Abandoned, nothing saved.</dd>
   </dl>
 </aside>
 </div>
 <script src="script.js"></script>
+</body>
 </body>
 </html>

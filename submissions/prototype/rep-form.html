@@ -5,22 +5,23 @@
 <title>Rep promise form</title>
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body data-role="rep" data-need="repAcct" data-noflag="1">
 <header><strong>Legacy Trust: Smart-Recovery (rep)</strong><a href="rep-start.html">Rep entry start</a></header>
 <div class="wrap">
 <main>
   <span class="badge b1">Phase 1: rep-entered promise capture</span>
   <h1>Record the promise</h1>
   <table>
-    <tr><th>Account reference</th><td>SR-1001</td></tr>
+    <tr><th>Account reference</th><td data-fill="acct"></td></tr>
+    <tr><th>Last allowed promise date</th><td data-fill="last"></td></tr>
     <tr><th>risk_flag screen</th><td>Passed (N). Form opened.</td></tr>
     <tr><th>Channel</th><td>Phone</td></tr>
   </table>
   <div class="error" data-e="window" hidden>Not saved. That date is outside the allowed window. Enter another date. (Window TBC, A3.)</div>
-  <form action="rep-confirmation.html" data-check novalidate>
+  <form data-check data-handler="promise" novalidate>
     <div class="error" data-missing hidden></div>
     <label for="d">Promise date</label>
-    <input id="d" type="date" name="date" data-need="Enter the promise date.">
+    <input id="d" type="date" name="date" data-window data-need="Enter the promise date.">
     <label for="o">Owner</label>
     <input id="o" type="text" name="owner" data-need="Name an owner.">
     <label for="a">Next action</label>
@@ -31,10 +32,8 @@
     <a class="btn secondary" href="rep-exit.html?t=dispute">Dispute, complaint or hardship</a>
   </form>
   <div class="decision">
-    <h2>Decision points (prototype buttons stand in for checks)</h2>
-    <p>Save with a field empty to see "no date, no save" and the owner, action and due date rule.</p>
-    <a class="btn sim" href="rep-form.html?e=window">Simulate: date outside the allowed window</a>
-    <a class="btn sim" href="rep-exit.html?t=flag">Simulate: risk_flag = Y when the form opens</a>
+    <h2>Decision points</h2>
+    <p>Save with a field empty to see "no date, no save" and the owner, action and due date rule. Enter a date after the last allowed date to see the window rule. Open the form for SR-1002 to see the risk_flag exit.</p>
   </div>
 </main>
 <aside class="note">
@@ -43,9 +42,9 @@
     <dt>Story IDs</dt>
     <dd>PTP-04 (CLTBPKH-21), PTP-05 (22), PTP-07 (24), RTE-02 (27), RTE-03 (28). Map steps S4, G2, G3, S6, S7, S8.</dd>
     <dt>Key data shown</dt>
-    <dd>Account reference, risk_flag result, channel, and fields for promise date, owner, next action and due date.</dd>
+    <dd>Account reference, last allowed promise date, risk_flag result, channel, and fields for promise date, owner, next action and due date.</dd>
     <dt>Rule</dt>
-    <dd>The form opens only after the risk_flag screen. No date, no save: the rep sees why. A promise cannot be saved without owner, next action and due date. A date outside the allowed window is rejected (window TBC, A3). Dates are stored in one format and the account must exist. "Dispute, complaint or hardship" is a visible option, not free text.</dd>
+    <dd>The form opens only after the caller is verified and the risk_flag screen. No date, no save: the rep sees why. A promise cannot be saved without owner, next action and due date. A date after the account's last allowed date, or in the past, is rejected (demo value, window TBC, A3). Dates are stored in one format and the account must exist. "Dispute, complaint or hardship" is a visible option, not free text. A saved promise is added to the interaction history.</dd>
     <dt>Next step</dt>
     <dd>All fields valid: Rep confirmation.</dd>
     <dt>Branch outcome</dt>

@@ -5,7 +5,7 @@
 <title>Confirm who you are: second attempt</title>
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body data-role="customer" data-attempt="2" data-clear="customer">
 <header><strong>Legacy Trust: Smart-Recovery</strong><a href="index.html">Landing page</a></header>
 <div class="wrap">
 <main>
@@ -13,15 +13,14 @@
   <h1>Confirm who you are</h1>
   <p><strong>Attempt 2 of 2</strong></p>
   <div class="error">We could not confirm your details. Please check them and try again. This is your last try.</div>
-  <label>Account reference</label>
-  <input type="text" value="SR-1001" readonly>
-  <label>One identifier</label>
-  <input type="text" value="demo-identifier" readonly>
-  <div class="decision">
-    <h2>Decision point: second and last check</h2>
-    <a class="btn" href="account.html">Submit: values match</a>
-    <a class="btn sim" href="routed.html?t=identity">Simulate: values do not match again</a>
-  </div>
+  <form data-check data-handler="customer-login" novalidate>
+    <div class="error" data-missing hidden></div>
+    <label for="ref">Account reference</label>
+    <input id="ref" type="text" name="ref" autocomplete="off" data-need="Enter your account reference.">
+    <label for="dob">Date of birth</label>
+    <input id="dob" type="date" name="dob" data-need="Enter your date of birth.">
+    <button class="btn" type="submit">Confirm</button>
+  </form>
 </main>
 <aside class="note">
   <h2>Annotation: Identity verification (attempt 2, exception path)</h2>
@@ -31,13 +30,15 @@
     <dt>Key data shown</dt>
     <dd>Generic error, attempts used (2 of 2). No hint about which value was wrong.</dd>
     <dt>Rule</dt>
-    <dd>A customer gets two tries. A third is not possible, and the limit cannot be bypassed by refreshing or reopening the page. Each attempt is logged with time and result, without the identifier. About 13% of portal identity checks fail today (323 of 2,541).</dd>
+    <dd>A customer gets two tries. A third is not possible, and the limit cannot be bypassed by refreshing or reopening the page (in the prototype it lasts until "Reset demo data" on the landing page). Each attempt is logged with time and result, without the date of birth. About 13% of portal identity checks fail today (323 of 2,541).</dd>
     <dt>Next step</dt>
-    <dd>Match: Account confirmed.</dd>
+    <dd>Match: Account summary (or Routed if risk_flag = Y).</dd>
     <dt>Branch outcome</dt>
     <dd>Second failure: self-service stops and a rep case is created (AV-02, CLTBPKH-11). Goes to Routed to a representative (identity check failed).</dd>
   </dl>
+  <div class="testlogins" data-testlogins="customer"></div>
 </aside>
 </div>
+<script src="script.js"></script>
 </body>
 </html>

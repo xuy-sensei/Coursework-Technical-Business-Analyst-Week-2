@@ -5,15 +5,16 @@
 <title>Legacy Trust: Smart-Recovery</title>
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
-<header><strong>Legacy Trust: Smart-Recovery</strong><a href="rep-start.html">Switch to rep entry (Phase 1)</a></header>
+<body data-role="customer" data-clear="customer">
+<header><strong>Legacy Trust: Smart-Recovery</strong><a href="rep-login.html">Switch to rep entry (Phase 1)</a></header>
 <div class="wrap">
 <main>
   <span class="badge b1b">Phase 1b: customer portal, target journey (not in the 45-point build)</span>
-  <h1>Record a promise to pay</h1>
+  <h1>Log in to your account</h1>
   <p>If you owe Legacy Trust money, you can tell us the date you will pay. It takes about a minute.</p>
   <p>You can ask to speak to a person at any point.</p>
   <a class="btn" href="verify.html">Start</a>
+  <p><a href="index.html" data-reset-link>Reset demo data</a> (clears the history, login attempts and saved promises for this tab)</p>
 </main>
 <aside class="note">
   <h2>Annotation: Landing page</h2>
@@ -27,9 +28,11 @@
     <dt>Next step</dt>
     <dd>"Start" goes to Identity verification.</dd>
     <dt>Branch outcome</dt>
-    <dd>None here. The rep entry link (top right) opens the Phase 1 rep journey.</dd>
+    <dd>None here. The rep entry link (top right) opens the Phase 1 rep journey, starting with the rep sign-in. "Reset demo data" is a prototype control, not part of the product.</dd>
   </dl>
+  <div class="testlogins" data-testlogins="both"></div>
 </aside>
 </div>
+<script src="script.js"></script>
 </body>
 </html>

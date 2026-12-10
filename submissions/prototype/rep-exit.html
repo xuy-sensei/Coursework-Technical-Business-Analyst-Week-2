@@ -5,11 +5,15 @@
 <title>Rep: handled rep-led</title>
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body data-role="rep" data-need="rep" data-log="rep-exit">
 <header><strong>Legacy Trust: Smart-Recovery (rep)</strong><a href="rep-start.html">Rep entry start</a></header>
 <div class="wrap">
 <main>
   <span class="badge b1">Phase 1: rep-entered promise capture</span>
+  <section data-t="identity">
+    <h1>Caller not verified</h1>
+    <p>The details did not match after two tries. The account was not opened and no promise was saved.</p>
+  </section>
   <section data-t="flag">
     <h1>This account is handled rep-led</h1>
     <p>The promise form was not opened for this account.</p>
@@ -19,12 +23,13 @@
     <p>You selected "Dispute, complaint or hardship". No promise was saved.</p>
   </section>
   <table>
-    <tr><th>Account reference</th><td>SR-1001</td></tr>
+    <tr><th>Account reference</th><td data-fill="acct"></td></tr>
     <tr><th>Trigger recorded</th><td>
+      <span data-t="identity">Caller verification failed twice</span>
       <span data-t="flag">risk_flag = Y (or unreadable)</span>
       <span data-t="dispute">Option selected: Dispute, complaint or hardship</span>
     </td></tr>
-    <tr><th>Rep / time</th><td>The rep / time of exit</td></tr>
+    <tr><th>Rep / time</th><td><span data-fill="rep"></span> / time of exit</td></tr>
   </table>
   <p>Handling after the exit is a separate process, outside Phase 1.</p>
   <a class="btn secondary" href="rep-start.html">Take another call</a>
@@ -33,7 +38,7 @@
   <h2>Annotation: Rep exit (exception path, flagged or dispute)</h2>
   <dl>
     <dt>Story IDs</dt>
-    <dd>RTE-02 (CLTBPKH-27), RTE-03 (CLTBPKH-28). Map steps G2, G3, X2, X3.</dd>
+    <dd>RTE-02 (CLTBPKH-27), RTE-03 (CLTBPKH-28). Map steps G2, G3, X2, X3. The identity variant is AV-03 (CLTBPKH-12) and AV-04 (CLTBPKH-13).</dd>
     <dt>Key data shown</dt>
     <dd>Account reference, the trigger (flag or selected option), the rep and the time.</dd>
     <dt>Rule</dt>
@@ -41,7 +46,7 @@
     <dt>Next step</dt>
     <dd>The case stays rep-led. Hardship and specialist handling is not mapped.</dd>
     <dt>Branch outcome</dt>
-    <dd>Two variants: flagged account (system trigger, X2) and selected option (X3). Both feed the "cases routed rep-led" figure in the weekly rep summary (RPT-01).</dd>
+    <dd>Three variants: caller not verified (identity check), flagged account (system trigger, X2) and selected option (X3). All feed the "cases routed rep-led" figure in the weekly rep summary (RPT-01). Each is added to the account's interaction history.</dd>
   </dl>
 </aside>
 </div>

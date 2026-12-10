@@ -5,7 +5,7 @@
 <title>Rep: promise saved</title>
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body data-role="rep" data-need="repAcct">
 <header><strong>Legacy Trust: Smart-Recovery (rep)</strong><a href="rep-start.html">Rep entry start</a></header>
 <div class="wrap">
 <main>
@@ -13,12 +13,16 @@
   <h1>Promise saved</h1>
   <div class="ok">Saved once to the legacy system. The spreadsheet is fed from it. Nothing to type twice.</div>
   <table>
-    <tr><th>Account reference</th><td>SR-1001</td></tr>
-    <tr><th>Promise date</th><td>The date entered</td></tr>
-    <tr><th>Owner / next action / due date</th><td>As entered</td></tr>
-    <tr><th>Entered by / channel / time</th><td>The rep / phone / time of save</td></tr>
+    <tr><th>Account reference</th><td data-fill="acct"></td></tr>
+    <tr><th>Promise date</th><td data-fill="date"></td></tr>
+    <tr><th>Owner</th><td data-fill="owner"></td></tr>
+    <tr><th>Next action</th><td data-fill="action"></td></tr>
+    <tr><th>Next action due date</th><td data-fill="due"></td></tr>
+    <tr><th>Entered by / channel / time</th><td><span data-fill="rep"></span> / phone / time of save</td></tr>
     <tr><th>Group</th><td>Pilot or control (set at save, cannot be changed)</td></tr>
   </table>
+  <h2>Interaction history</h2>
+  <div id="history"></div>
   <a class="btn secondary" href="rep-start.html">Take another promise</a>
 </main>
 <aside class="note">
@@ -37,5 +41,6 @@
   </dl>
 </aside>
 </div>
+<script src="script.js"></script>
 </body>
 </html>

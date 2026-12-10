@@ -5,19 +5,21 @@
 <title>Promise recorded</title>
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
-<header><strong>Legacy Trust: Smart-Recovery</strong><a href="index.html">Landing page</a></header>
+<body data-role="customer" data-need="customer">
+<header><strong>Legacy Trust: Smart-Recovery</strong><a href="index.html">Sign out</a></header>
 <div class="wrap">
 <main>
   <span class="badge b1b">Phase 1b: customer portal</span>
   <h1>Your promise is recorded</h1>
   <div class="ok">Saved. You told us you will pay on the date below.</div>
   <table>
-    <tr><th>Account reference</th><td>SR-1001</td></tr>
-    <tr><th>Promise date</th><td>The date you entered, shown in full</td></tr>
+    <tr><th>Account reference</th><td data-fill="acct"></td></tr>
+    <tr><th>Promise date</th><td data-fill="date"></td></tr>
   </table>
   <p>If you need to speak to a person, call the number on your letter.</p>
-  <a class="btn secondary" href="index.html">Back to the landing page</a>
+  <h2>Your history with us</h2>
+  <div id="history"></div>
+  <a class="btn secondary" href="account.html">Back to my account</a>
 </main>
 <aside class="note">
   <h2>Annotation: Confirmation</h2>
@@ -35,5 +37,6 @@
   </dl>
 </aside>
 </div>
+<script src="script.js"></script>
 </body>
 </html>

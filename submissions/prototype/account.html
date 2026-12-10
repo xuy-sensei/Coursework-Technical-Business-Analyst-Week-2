@@ -2,41 +2,60 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Account confirmed</title>
+<title>Your account</title>
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
-<header><strong>Legacy Trust: Smart-Recovery</strong><a href="index.html">Landing page</a></header>
+<body data-role="customer" data-need="customer">
+<header><strong>Legacy Trust: Smart-Recovery</strong><a href="index.html">Sign out</a></header>
 <div class="wrap">
 <main>
   <span class="badge b1b">Phase 1b: customer portal</span>
-  <h1>Account confirmed</h1>
+  <h1>Your account</h1>
   <div class="ok">Thank you. We have confirmed your identity.</div>
-  <table>
-    <tr><th>Account reference</th><td>SR-1001</td></tr>
-  </table>
-  <p>The check on the account runs automatically before the next screen.</p>
+  <div id="summary"></div>
+
+  <div class="section-box" id="plan">
+    <h2>Spread the payments</h2>
+    <form data-check data-handler="plan" novalidate>
+      <div class="error" data-missing hidden></div>
+      <label for="p">Payment plan</label>
+      <select id="p" name="plan" data-need="Choose a payment plan.">
+        <option value="">Choose a plan</option>
+        <option value="3" data-label="3 months">3 months</option>
+        <option value="6" data-label="6 months">6 months</option>
+        <option value="12" data-label="1 year">1 year</option>
+      </select>
+      <button class="btn" type="submit">Choose this plan</button>
+    </form>
+  </div>
+
+  <div class="section-box">
+    <h2>Your history with us</h2>
+    <div id="history"></div>
+  </div>
+
   <div class="decision">
-    <h2>Decision point: risk_flag screen (G2)</h2>
-    <a class="btn" href="choose.html">Continue: risk_flag = N</a>
-    <a class="btn sim" href="routed.html?t=flag">Simulate: risk_flag = Y (or cannot be read)</a>
+    <h2>Next</h2>
+    <a class="btn secondary" href="choose.html">Continue: say when I will pay, or ask for help</a>
   </div>
 </main>
 <aside class="note">
-  <h2>Annotation: Account summary (minimal "account confirmed")</h2>
+  <h2>Annotation: Account summary (customer)</h2>
   <dl>
     <dt>Story IDs</dt>
-    <dd>AV-01 (CLTBPKH-10) leads here; RTE-02 (CLTBPKH-27) is the screen. Map steps S4, G2. This is not VIS-04 (balance and status, Phase 2, out of scope).</dd>
+    <dd>VIS-04 (CLTBPKH-17) balance and status. AV-01 (CLTBPKH-10) leads here. RTE-02 (CLTBPKH-27) is the risk_flag screen that runs before this page. Map steps S4, G2. Payment-plan dropdown: no story yet (SS-04 is an opportunity, not a story; eligibility rule PF-05 undefined). Customer view of the interaction history: no story yet (nearest VIS-03, which is rep-only).</dd>
     <dt>Key data shown</dt>
-    <dd>Account reference only. No balance and no status, by decision. The flag result is never shown to the customer.</dd>
+    <dd>Outstanding balance, payment due date, last allowed date for a promise to pay, status, payment plan choice (3 months, 6 months, 1 year) and the interaction history: logins (including failed ones), context packs sent, promises and plan choices.</dd>
     <dt>Rule</dt>
-    <dd>No account with risk_flag = Y is offered the promise form (target 0 of 519 flagged accounts). If the value cannot be read, the account is treated as flagged. Depends on risk_flag being accurate enough (A7).</dd>
+    <dd>The page is reachable only after the identity check. The plan dropdown shows only when risk_flag = N, and the flag result is never shown. Accounts with risk_flag = Y or unreadable are routed to a rep before this page and never see a balance or plan. Monthly amounts are balance divided by months, with no fees or interest (demo). The last allowed promise date is a demo value, the window is undefined (A3). Status values are a demo (list not agreed). The history is wording-neutral and never mentions a flag (MSG-03).</dd>
     <dt>Next step</dt>
-    <dd>risk_flag = N: Choose next action.</dd>
+    <dd>Plan chosen: Plan confirmation. Continue: Choose next action.</dd>
     <dt>Branch outcome</dt>
-    <dd>risk_flag = Y or unreadable: no form, rep-led case with neutral wording (RTE-03, MSG-03). Goes to Routed to a representative (flagged account).</dd>
+    <dd>risk_flag = Y or unreadable: no summary, rep-led case (RTE-03, MSG-03). Try SR-1002.</dd>
   </dl>
+  <div class="testlogins" data-testlogins="customer"></div>
 </aside>
 </div>
+<script src="script.js"></script>
 </body>
 </html>
