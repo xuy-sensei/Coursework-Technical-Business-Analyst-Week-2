@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<!--
+  Smart-Recovery executive briefing, 8 slides, 1280x720. Slides carry headlines and key figures only; detail lives in the speaker notes.
+  Slides only PDF:    Chrome --headless --no-pdf-header-footer --print-to-pdf=Smart-Recovery-Briefing.pdf index.html
+  With speaker notes: same command on index.html?notes=1, output Smart-Recovery-Briefing-with-notes.pdf
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Smart-Recovery: executive briefing (Sigma Labs)</title>
+<link rel="stylesheet" href="style.css">
+<script>
+  if (location.search.indexOf('notes') !== -1) {
+    var s = document.createElement('style');
+    s.textContent = '@page { size: 1280px 1300px; margin: 0; }';
+    document.head.appendChild(s);
+    window.addEventListener('DOMContentLoaded', function () { document.body.classList.add('with-notes'); });
+  }
+</script>
+</head>
+<body>
+
+<!-- 1. RECOMMENDATION -->
+<div class="page">
+<section class="slide" id="s1">
+  <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px">
+    <div style="color:var(--orange);font-weight:800;font-size:26px;letter-spacing:0.14em;text-transform:uppercase">Sigma Labs</div>
+    <div class="muted" style="font-size:14px">Smart-Recovery executive briefing &middot; Legacy-Trust Bank &middot; for Daniel and Gareth</div>
+  </div>
+  <div class="eyebrow">Recommendation</div>
+  <h2 class="title" style="margin-bottom:22px">Approve rep-first promise capture now. Release the portal only if a pilot proves the uplift</h2>
+
+  <div class="grid cols-3" style="margin-bottom:18px">
+    <div class="card" style="min-height:268px">
+      <h3 class="orange">What Phase 1 includes</h3>
+      <ul>
+        <li>Promise capture: <b>no date, no save</b></li>
+        <li>Owner and due date on every promise</li>
+        <li>Risk flag screen</li>
+        <li>Pilot with a control group</li>
+      </ul>
+    </div>
+    <div class="card" style="min-height:268px">
+      <h3 class="orange">Why approve now</h3>
+      <ul>
+        <li><b>16%</b> of promises have no date</li>
+        <li><b>1,387%</b> year 1 ROI</li>
+        <li>The gap widens as volumes grow</li>
+      </ul>
+    </div>
+    <div class="card" style="min-height:268px">
+      <h3 class="orange">Why it is credible</h3>
+      <ul>
+        <li><b>About £85k</b>, 3 months</li>
+        <li>13 stories, 43 of 45 points</li>
+        <li>Stop rule: below <b>0.14%</b> uplift</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="decision">
+    <div class="label">Decision<br>needed</div>
+    <p>Approve Phase 1. Release Phase 1b only if the pilot beats break-even.</p>
+  </div>
+
+  <div class="source">Sources: phase_one_scope.md; user-story-to-be-process.md (Estimates); Week 1 opportunities_model.md, opportunities_scenarios.md.</div>
+  <div class="foot"><span class="brand">Sigma Labs</span><span class="num">1 / 8</span></div>
+</section>
+<aside class="notes">
+  <h4>Speaker notes &middot; Slide 1 &middot; about 45 seconds</h4>
+  <p><b>Decision we are asking for:</b> approve Phase 1 now (about £85k build, 3 months, about £17k a year to run) and agree that Phase 1b, the customer portal at about £117k more, is released only if the pilot beats break-even.</p>
+  <p><b>One message:</b> start with reps entering promises, prove the uplift with a control-group pilot, then decide on customers.</p>
+  <p><b>Say:</b> "We are asking for one approval and one agreement. Approve Phase 1: reps record every promise to pay with a date, an owner and a next action, vulnerable and disputed accounts stay with a rep, and we pilot it against a control group. And agree now that the customer portal is only released if the pilot clears break-even. Every claim in this deck traces back to our Week 1 and Week 2 work."</p>
+  <p><b>What Phase 1 includes (cover briefly):</b> (1) Promise capture with a date: a promise cannot be saved without one; it is saved once to the legacy system and the spreadsheet is fed from it, so nothing is typed twice (PTP-04 to 06). (2) Follow-up ownership: every promise has an owner, a next action and a due date, and team leaders see overdue and no-owner promises (PTP-07, RTE-07, RTE-08). (3) One agreed status list for promises (PTP-01). (4) A risk flag screen: flagged accounts and anyone raising a dispute, complaint or hardship go to a rep (RTE-02, RTE-03). (5) A pilot with a control group, a weekly rep summary and an interim audit record (RPT-01, 03, 05). Entered by reps first; customer portal entry is Phase 1b.</p>
+  <p><b>Why now:</b> 50+ agents work 100k+ accounts with emails, spreadsheets and memory, and the gap widens as volumes grow. 16% of promises have no date today (192 of 1,195). Promise capture has the best return of the five options we modelled: 1,387% in year 1 at base, 551% at half the uplift, payback about half a month.</p>
+  <p><b>Why it is credible and focused:</b> about £85k and 3 months; 13 stories and 43 of 45 points; only the top-ranked option plus what it cannot work without, with four others deferred; flagged accounts (16%) never reach the form; a stop rule, so if the pilot uplift is below the break-even of about 0.14% we stop before Phase 1b; the prototype and To-Be process already exist.</p>
+  <p><b>Evidence:</b> phase_one_scope.md sections 1, 2c, 5; user-story-to-be-process.md (Estimates: 13 stories, 43 points, 45-point cap); Week 1 opportunities_model.md and opportunities_scenarios.md; ROI_baseline_and_assumptions.md (tracker figures).</p>
+</aside>
+</div>
+
+<!-- 2. WHY NOW + DISCOVERY EVIDENCE -->
+<div class="page">
+<section class="slide" id="s2">
+  <div class="eyebrow">Why it matters now</div>
+  <h2 class="title">Promises are being lost today</h2>
+
+  <div class="grid" style="grid-template-columns:repeat(4,1fr);gap:20px">
+    <div class="card stat" style="min-height:260px"><div class="big">16%</div><div class="what">of promises have no date</div><div class="muted" style="font-size:17px;margin-top:14px">192 of 1,195</div></div>
+    <div class="card stat" style="min-height:260px"><div class="big">49%</div><div class="what">of follow-ups came after the due date</div><div class="muted" style="font-size:17px;margin-top:14px">2,761 of 5,684</div></div>
+    <div class="card stat" style="min-height:260px"><div class="big">19%</div><div class="what">of accounts contacted 2+ times in a day</div><div class="muted" style="font-size:17px;margin-top:14px">617 of 3,214</div></div>
+    <div class="card stat" style="min-height:260px"><div class="big">~101 h</div><div class="what">a month reconciling spreadsheets</div><div class="muted" style="font-size:17px;margin-top:14px">Capacity, not cash</div></div>
+  </div>
+
+  <div class="decision" style="margin-top:22px">
+    <div class="label">Note</div>
+    <p>The 15% revenue loss is an estimate. The pilot tests it.</p>
+  </div>
+
+  <div class="source">Tracker sample: 3,214 accounts, 1 Jan to 7 Mar 2026. Sources: Week 1 ROI_baseline_and_assumptions.md (B-02, B-03, B-04); problem_statement.md.</div>
+  <div class="foot"><span class="brand">Sigma Labs</span><span class="num">2 / 8</span></div>
+</section>
+<aside class="notes">
+  <h4>Speaker notes &middot; Slide 2 &middot; about 40 seconds</h4>
+  <p><b>One message:</b> the problem is measurable today and gets worse with volume.</p>
+  <p><b>Say:</b> "Reps rely on memory, managers cannot see which follow-ups happened, and customers get repeat calls. In our tracker sample, one in six promises has no date, so nobody can chase it. We do not claim the 15% revenue loss is proven. These numbers show where the leak is, and the pilot measures it."</p>
+  <p><b>The four numbers:</b> (1) 16% of promises have no date: 192 of 1,195. Without a date nobody can chase it. (2) 49% of follow-ups came after the due date: 2,761 of 5,684. (3) 19% of accounts had two or more activities on the same day: 617 of 3,214, so customers get repeat calls (B-04). (4) About 101 hours a month on spreadsheet reconciliation: 218.7 hours in the sample, 19% of all logged hours (B-02). That is capacity that could be released, not cash saved.</p>
+  <p><b>What each group sees:</b> reps type promises twice and statuses disagree (PP-13, PP-14); managers see no owner or context on follow-ups, so cases sit in "pending callback" (PP-17, PP-08); customers get repeat contact on the same account (PP-04), which Phase 1 does not remove.</p>
+  <p><b>Why now:</b> 50+ agents work 100k+ accounts from emails, spreadsheets and memory. Manual tracking depends on memory and reconciliation, so it cannot keep up as the book grows.</p>
+  <p><b>Be upfront:</b> (a) the estimated 15% revenue loss is a hypothesis; the tracker shows symptoms, not recovered pounds. (b) The 49% late figure is a proxy; Finance's own figure for missed or late follow-ups is 14% (FA-06), so we should validate it. (c) The tracker is a sample of 3,214 of 3,246 accounts over about 9.5 weeks, so figures are indicative and not scaled to the full book.</p>
+  <p><b>Evidence:</b> Week 1 ROI_baseline_and_assumptions.md (B-02, B-03, B-04, FA-06); problem_statement.md; pain_point_register.md; Week 2 to-be-outcomes.md.</p>
+</aside>
+</div>
+
+<!-- 3. VALUE CASE -->
+<div class="page">
+<section class="slide" id="s3">
+  <div class="eyebrow">The value case</div>
+  <h2 class="title">Best first move, if the 2.5% uplift holds</h2>
+
+  <div class="grid" style="grid-template-columns:640px 1fr;gap:34px">
+    <div>
+      <div class="muted" style="font-size:14px;letter-spacing:0.08em;text-transform:uppercase;font-weight:700;margin-bottom:4px">Year 1 ROI, base case</div>
+      <svg viewBox="0 0 640 318" width="640" height="318" role="img" aria-label="Bar chart of year 1 ROI by option">
+        <g font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+          <g stroke="#7d838a" stroke-width="1.5">
+            <line x1="70" y1="28" x2="70" y2="56"/><line x1="70" y1="92" x2="70" y2="120"/><line x1="70" y1="156" x2="70" y2="184"/><line x1="70" y1="220" x2="70" y2="248"/><line x1="70" y1="284" x2="70" y2="312"/>
+          </g>
+          <text x="0" y="22" font-size="18" font-weight="700" fill="#f2f2f2">SS-03 Promise capture</text>
+          <text x="214" y="22" font-size="13" font-weight="700" fill="#ff7a1a">PHASE 1</text>
+          <rect x="70" y="30" width="513" height="24" rx="3" fill="#ff7a1a"/>
+          <text x="575" y="49" font-size="17" font-weight="800" fill="#2b2d30" text-anchor="end">1,387%</text>
+
+          <text x="0" y="86" font-size="18" font-weight="700" fill="#f2f2f2">SS-04 Plan selection</text>
+          <text x="196" y="86" font-size="13" font-weight="700" fill="#b4b8be">LATER</text>
+          <rect x="70" y="94" width="400" height="24" rx="3" fill="none" stroke="#ff7a1a" stroke-width="2" stroke-dasharray="6 4"/>
+          <text x="462" y="113" font-size="17" font-weight="800" fill="#ff7a1a" text-anchor="end">1,082%</text>
+
+          <text x="0" y="150" font-size="18" font-weight="700" fill="#f2f2f2">SS-01 Status check</text>
+          <rect x="35" y="158" width="35" height="24" rx="3" fill="#7d838a"/>
+          <text x="80" y="177" font-size="17" font-weight="700" fill="#b4b8be">-95%</text>
+
+          <text x="0" y="214" font-size="18" font-weight="700" fill="#f2f2f2">SS-05 Online payment</text>
+          <rect x="33" y="222" width="37" height="24" rx="3" fill="#7d838a"/>
+          <text x="80" y="241" font-size="17" font-weight="700" fill="#b4b8be">-99%</text>
+
+          <text x="0" y="278" font-size="18" font-weight="700" fill="#f2f2f2">SS-02 Balance lookup</text>
+          <rect x="33" y="286" width="37" height="24" rx="3" fill="#7d838a"/>
+          <text x="80" y="305" font-size="17" font-weight="700" fill="#b4b8be">-100%</text>
+        </g>
+      </svg>
+
+      <div class="grid cols-3" style="gap:10px;margin-top:12px">
+        <div class="card" style="padding:10px 12px;text-align:center"><div class="muted" style="font-size:14px">Half the uplift</div><div style="font-size:28px;font-weight:800">551%</div></div>
+        <div class="card accent" style="padding:10px 12px;text-align:center"><div class="orange" style="font-size:14px;font-weight:700">Base</div><div style="font-size:28px;font-weight:800;color:var(--orange)">1,387%</div></div>
+        <div class="card" style="padding:10px 12px;text-align:center"><div class="muted" style="font-size:14px">1.5x the uplift</div><div style="font-size:28px;font-weight:800">2,419%</div></div>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div class="card" style="display:flex;align-items:center;gap:20px;padding:16px 22px"><div style="font-size:52px;font-weight:800;color:var(--orange);line-height:1;min-width:190px">£102k</div><div style="font-size:21px;font-weight:600;line-height:1.25">year 1 cost</div></div>
+      <div class="card" style="display:flex;align-items:center;gap:20px;padding:16px 22px"><div style="font-size:52px;font-weight:800;color:var(--orange);line-height:1;min-width:190px">0.14%</div><div style="font-size:21px;font-weight:600;line-height:1.25">break-even uplift.<br>We assume 2.5%</div></div>
+      <div class="card accent" style="display:flex;align-items:center;gap:20px;padding:16px 22px"><div style="font-size:52px;font-weight:800;color:var(--orange);line-height:1;min-width:190px">Low</div><div style="font-size:21px;font-weight:600;line-height:1.25">confidence in the uplift. Pilot first</div></div>
+    </div>
+  </div>
+
+  <div class="source">Sources: Week 1 opportunities_model.md; opportunities_scenarios.md; phase_one_scope.md sections 3 and 5. SS-04 is not in Phase 1.</div>
+  <div class="foot"><span class="brand">Sigma Labs</span><span class="num">3 / 8</span></div>
+</section>
+<aside class="notes">
+  <h4>Speaker notes &middot; Slide 3 &middot; about 45 seconds</h4>
+  <p><b>One message:</b> promise capture has the best modelled return, and almost all of it depends on one Low-confidence number, so we test it before spending more.</p>
+  <p><b>Say:</b> "Three of the five options never pay back. Promise capture does, even at half the assumed uplift, and plan selection does too but is not ready. But nearly all of promise capture's benefit is one finance estimate we rate Low confidence. Break-even is about 0.14%, and we assume 2.5%. That gap is why we pilot with a control group first."</p>
+  <p><b>The chart:</b> year 1 ROI by option at base: SS-03 promise-to-pay capture 1,387%; SS-04 plan selection 1,082% (second, but not in Phase 1); SS-01 contact and promise status check -95%; SS-05 online payment -99%; SS-02 balance and status lookup -100%. Scenarios for SS-03: 551% at half the uplift (1.25%), 1,387% base (2.5%), 2,419% at 1.5 times (3.75%). The ranking is the same in all three, and payback is 1.0, 0.5 and 0.3 months.</p>
+  <p><b>The three numbers:</b> (1) £102k year 1 cost = £85k build (A-05) + £17k running (A-08, 20% of build). Modelled benefit £1,516,665 over 7.5 full-benefit months. (2) Break-even is an uplift of about 0.14%, about £11,400 a month, against 2.5% assumed (FA-08). (3) £1.5m of that benefit is the finance uplift estimate (2.5% of £8m a month, B-01), rated Low confidence.</p>
+  <p><b>Be upfront:</b> time saved (about 101 hours a month) is capacity released, not cash, so hard cash savings are £0. The 1,387% was modelled for SS-03 and has not been rerun for rep-first delivery or for the Phase 1b cost. SS-04 ranks second but needs a £170k build, a rule for straightforward cases (PF-05) and compliance sign-off, so it stays out of Phase 1. SS-01, SS-02 and SS-05 do not pay back in any scenario.</p>
+  <p><b>So:</b> pilot against a control group, then compare the measured uplift with break-even.</p>
+  <p><b>Evidence:</b> Week 1 opportunities_model.md and opportunities_scenarios.md; ROI_baseline_and_assumptions.md (A-05, A-08, B-01, FA-08); Week 2 phase_one_scope.md sections 2b, 3 and 5.</p>
+</aside>
+</div>
+
+<!-- 4. PHASE 1 SCOPE -->
+<div class="page">
+<section class="slide" id="s4">
+  <div class="eyebrow">Phase 1 scope and exclusions</div>
+  <h2 class="title">Phase 1: promise capture plus its controls</h2>
+
+  <div class="grid" style="grid-template-columns:1fr 1fr;gap:22px">
+    <div class="card accent" style="min-height:290px">
+      <h3 class="orange">In Phase 1 <span class="tag solid" style="margin-left:6px;text-transform:none">About £85k</span></h3>
+      <ul style="font-size:24px">
+        <li style="font-size:24px">Promise capture: <b>no date, no save</b></li>
+        <li style="font-size:24px">Owner, next action, due date</li>
+        <li style="font-size:24px">One status list</li>
+        <li style="font-size:24px">Risk flag screen</li>
+        <li style="font-size:24px">Pilot with a control group</li>
+      </ul>
+    </div>
+    <div class="card out" style="min-height:290px">
+      <h3>Not in Phase 1</h3>
+      <ul>
+        <li style="font-size:24px"><b>Customer portal</b> (Phase 1b)</li>
+        <li style="font-size:24px"><b>Plan selection:</b> £170k, needs rules</li>
+        <li style="font-size:24px"><b>Online payment, balance lookup:</b> negative ROI</li>
+        <li style="font-size:24px"><b>Hardship cases:</b> stay with reps</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="decision" style="margin-top:22px">
+    <div class="label">Trade-off</div>
+    <p>Customers do not self-serve until Phase 1b.</p>
+  </div>
+
+  <div class="source">Sources: phase_one_scope.md sections 1, 2a, 2b, 2c; user-story-to-be-process.md (Estimates).</div>
+  <div class="foot"><span class="brand">Sigma Labs</span><span class="num">4 / 8</span></div>
+</section>
+<aside class="notes">
+  <h4>Speaker notes &middot; Slide 4 &middot; about 40 seconds</h4>
+  <p><b>One message:</b> Phase 1 is deliberately narrow: the top-ranked option and what it cannot work without. Rep-first is a decision we are asking you to make explicitly.</p>
+  <p><b>Say:</b> "Phase 1 builds one thing well. A promise cannot be saved without a date, it has an owner, and it is saved once. Vulnerable and disputed customers never reach the form. The trade-off is that customers cannot self-serve yet. We chose that because the measured pain is in promises that reps take on calls."</p>
+  <p><b>In Phase 1, in detail:</b> (1) Promise capture with a date: no date, no save; saved once to the legacy system and the spreadsheet is fed from it (PTP-04 to 06). (2) Follow-up ownership: owner, next action and due date on every promise; team leaders see overdue and no-owner promises and can reassign (PTP-07, RTE-07, RTE-08). (3) One status list for promises (PTP-01). (4) Risk flag screen: flagged accounts, 16% of the book, and "dispute, complaint or hardship" cases go to a rep (RTE-02, RTE-03). (5) Pilot with a control group, a weekly rep summary and an interim audit record (RPT-01, 03, 05). About £85k and 3 months.</p>
+  <p><b>Not in Phase 1, and why:</b> Customer portal entry and its exits is Phase 1b, about 62 points and about £117k, and needs the identity check signed off and a route to a person first. SS-04 plan selection is a £170k build and needs a rule for straightforward cases and compliance sign-off. SS-01, SS-02 and SS-05 have negative ROI in every scenario; SS-01 and SS-02 also need one contact record first (PF-02), and SS-05 has the weakest evidence and needs a payment provider integration. Email confirmation and a full audit trail have no room in a 3-month build, so Phase 1 relies on the record's own date, user and owner. Hardship, vulnerable, legal, complaint and disputed cases stay with reps and are not planned for automation.</p>
+  <p><b>The trade-off:</b> rep-first means customers do not self-serve until Phase 1b. The measured pain sits in promises that reps record, so rep entry carries the evidence-backed benefit at the lowest risk. Putting the portal in Phase 1 would need about 105 points, 2.3 times the cap.</p>
+  <p><b>Be upfront:</b> the £117k is the scope document's extrapolation from the cap, not a costed estimate. The scope table lists six rows but one (talk to a person) moved to Phase 1b, so Phase 1 has five capabilities.</p>
+  <p><b>Evidence:</b> phase_one_scope.md sections 1, 2a, 2b, 2c; user-story-to-be-process.md (Estimates, traceability table); Week 1 opportunities_model.md; ROI_baseline_and_assumptions.md (519 flagged accounts, 16%).</p>
+</aside>
+</div>
+
+<!-- 5. TO-BE WORKFLOW -->
+<div class="page">
+<section class="slide" id="s5">
+  <div class="eyebrow">The To-Be workflow</div>
+  <h2 class="title">One promise, saved once, with a date. Risky cases exit to a rep</h2>
+
+  <svg viewBox="0 0 1168 300" width="1168" height="300" role="img" aria-label="Phase 1 To-Be workflow with main exception path">
+    <defs>
+      <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b4b8be"/></marker>
+      <marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#ff7a1a"/></marker>
+      <style>
+        .n { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; color: #f2f2f2; padding: 12px 14px; font-size: 16px; line-height: 1.3; }
+        .n b { display: block; font-size: 19px; margin-bottom: 4px; }
+        .n .s { color: #b4b8be; font-size: 16px; }
+        .lbl { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 16px; fill: #ff7a1a; font-weight: 700; }
+      </style>
+    </defs>
+
+    <rect x="0" y="44" width="170" height="104" rx="9" fill="#35383c" stroke="#4b4f55"/>
+    <foreignObject x="0" y="44" width="170" height="104"><div class="n"><b>Call and verify</b><span class="s">Rep checks the caller</span></div></foreignObject>
+
+    <rect x="199.6" y="44" width="170" height="104" rx="9" fill="#35383c" stroke="#ff7a1a" stroke-width="2"/>
+    <foreignObject x="199.6" y="44" width="170" height="104"><div class="n"><b>Risk flag screen</b><span class="s">Flagged? Stop here</span></div></foreignObject>
+
+    <rect x="399.2" y="44" width="170" height="104" rx="9" fill="#35383c" stroke="#4b4f55"/>
+    <foreignObject x="399.2" y="44" width="170" height="104"><div class="n"><b>Promise form</b><span class="s">Date, owner, next action</span></div></foreignObject>
+
+    <rect x="598.8" y="44" width="170" height="104" rx="9" fill="#35383c" stroke="#ff7a1a" stroke-width="2"/>
+    <foreignObject x="598.8" y="44" width="170" height="104"><div class="n"><b>Date check</b><span class="s">No date, no save</span></div></foreignObject>
+
+    <rect x="798.4" y="44" width="170" height="104" rx="9" fill="#35383c" stroke="#4b4f55"/>
+    <foreignObject x="798.4" y="44" width="170" height="104"><div class="n"><b>Save once</b><span class="s">To the legacy system</span></div></foreignObject>
+
+    <rect x="998" y="44" width="170" height="104" rx="9" fill="#35383c" stroke="#4b4f55"/>
+    <foreignObject x="998" y="44" width="170" height="104"><div class="n"><b>Confirm</b><span class="s">Tagged pilot or control</span></div></foreignObject>
+
+    <g stroke="#b4b8be" stroke-width="2" fill="none" marker-end="url(#ah)">
+      <line x1="170" y1="96" x2="197" y2="96"/>
+      <line x1="369.6" y1="96" x2="396.6" y2="96"/>
+      <line x1="569.2" y1="96" x2="596.2" y2="96"/>
+      <line x1="768.8" y1="96" x2="795.8" y2="96"/>
+      <line x1="968.4" y1="96" x2="995.4" y2="96"/>
+    </g>
+
+    <path d="M683.8 44 V26 H484.2 V41" stroke="#ff7a1a" stroke-width="2" fill="none" marker-end="url(#ao)"/>
+    <text x="584" y="17" text-anchor="middle" class="lbl">No date: not saved</text>
+
+    <path d="M284.6 148 V212" stroke="#ff7a1a" stroke-width="2" fill="none" marker-end="url(#ao)"/>
+    <text x="294" y="186" class="lbl">Flagged</text>
+    <path d="M484.2 148 V212" stroke="#ff7a1a" stroke-width="2" fill="none" marker-end="url(#ao)"/>
+    <text x="494" y="186" class="lbl">Dispute, complaint or hardship</text>
+
+    <rect x="199.6" y="214" width="569.2" height="82" rx="9" fill="rgba(255,122,26,0.10)" stroke="#ff7a1a" stroke-width="2"/>
+    <foreignObject x="199.6" y="214" width="569.2" height="82"><div class="n"><b style="color:#ff7a1a">Main exception: exit to a rep</b>No promise saved. Exit recorded.</div></foreignObject>
+
+    <rect x="798.4" y="214" width="369.6" height="82" rx="9" fill="#35383c" stroke="#4b4f55" stroke-dasharray="5 4"/>
+    <foreignObject x="798.4" y="214" width="369.6" height="82"><div class="n"><b>Team leader</b><span class="s">Overdue list, reassign owner</span></div></foreignObject>
+  </svg>
+
+  <div class="grid cols-3" style="gap:14px;margin-top:22px">
+    <div class="card stat" style="padding:14px 20px"><div class="big" style="font-size:44px">16% &rarr; 0</div><div class="what" style="font-size:19px;margin-top:6px">promises without a date</div></div>
+    <div class="card stat" style="padding:14px 20px"><div class="big" style="font-size:44px">~101 h</div><div class="what" style="font-size:19px;margin-top:6px">a month of reconciliation released</div></div>
+    <div class="card stat" style="padding:14px 20px"><div class="big" style="font-size:44px">519</div><div class="what" style="font-size:19px;margin-top:6px">flagged accounts kept off the form</div></div>
+  </div>
+  <p class="muted" style="font-size:19px;margin-top:16px"><b style="color:var(--text)">Phase 1b adds</b> customer entry and its exits.</p>
+
+  <div class="source">Sources: Week 2 to-be-outcomes.md (paths and triggers, outcomes O1 to O3, O6, O8); phase_one_scope.md sections 1 and 2c.</div>
+  <div class="foot"><span class="brand">Sigma Labs</span><span class="num">5 / 8</span></div>
+</section>
+<aside class="notes">
+  <h4>Speaker notes &middot; Slide 5 &middot; about 35 seconds</h4>
+  <p><b>One message:</b> the Phase 1 process enforces a date and an owner on every promise, and the main exception keeps vulnerable and disputed customers out of automation.</p>
+  <p><b>Say:</b> "Follow the main path left to right. The rep verifies the caller, the risk flag screen runs, and the form will not save without a date. The exception is the one Compliance cares about: a flagged account, or a rep selecting dispute, complaint or hardship, leaves to a rep with nothing saved and the exit recorded."</p>
+  <p><b>The steps, in detail:</b> (1) Call and verify (R1, R2): a customer on a call offers a date and the rep verifies the caller. How reps verify callers today is not documented, so this step is a placeholder until Gareth confirms current practice (A2). (2) Risk flag screen (S4, G2): flagged accounts never open the form. (3) Promise form (S6): promise date, owner, next action and next action due date. (4) Date check (S7): no date, no save, and the rep sees why; a missing or bad date returns to the form. (5) Save once (S8, S9): written to the legacy system, the spreadsheet is fed from it, and status comes from the single agreed list. (6) Confirm (S10, E1): on-screen confirmation, stamped with rep, channel and time, and tagged pilot or control from the first promise.</p>
+  <p><b>The main exception (X2, X3):</b> X2 is triggered by the system when risk_flag = Y. X3 is triggered when the rep selects the visible option "Dispute, complaint or hardship" (an option, not free text). Either way no promise is saved, and the exit is recorded with trigger, rep and time so Compliance can count it. What happens after the exit is a separate process that is not mapped.</p>
+  <p><b>Team leader (X5):</b> a promise that is overdue with no action, or has no owner, shows on a same-day list. The team leader reassigns the owner, and the owner records the next action and due date.</p>
+  <p><b>What each control delivers:</b> no date, no save takes promises without a date from 16% today to a target of 0 for the form (O2). Saved once releases about 101 hours a month of reconciliation, as capacity not cash (O1). The risk flag screen keeps 519 accounts (16%) away from the form, target 0 offered (O8).</p>
+  <p><b>Phase 1b adds:</b> the customer portal entry and its exits: failed identity check (X1; about 13% of portal identity checks fail, 323 of 2,541), "cannot take that online" (X4) and abandoned sessions (X6).</p>
+  <p><b>Evidence:</b> Week 2 to-be-outcomes.md (Phasing table, Paths and triggers, outcomes O1, O2, O6, O8, assumptions A1 to A8); phase_one_scope.md sections 1 and 2c.</p>
+</aside>
+</div>
+
+<!-- 6. BACKLOG AND PROTOTYPE READINESS -->
+<div class="page">
+<section class="slide" id="s6">
+  <div class="eyebrow">Backlog and prototype readiness</div>
+  <h2 class="title">Backlog sized to the cap. Prototype ready</h2>
+
+  <div class="grid" style="grid-template-columns:470px 1fr;gap:34px;align-items:center">
+    <div class="card" style="padding:10px 20px">
+      <table class="simple">
+        <tr><th>Cut</th><th>Stories</th><th>Points</th></tr>
+        <tr><td><b>Phase 1</b></td><td>13</td><td><b>43</b> of 45</td></tr>
+        <tr><td>Phase 1b</td><td>24</td><td>62</td></tr>
+        <tr><td>Phase 2</td><td>4</td><td>29</td></tr>
+      </table>
+    </div>
+    <div>
+      <p style="font-size:30px;font-weight:700;line-height:1.2"><span class="orange">2 points</span> of margin. That is thin.</p>
+      <p class="muted" style="font-size:20px;margin-top:14px">Still to confirm: caller check, date window, owner rule.</p>
+    </div>
+  </div>
+
+  <div class="grid cols-3" style="gap:20px;margin-top:18px">
+    <div>
+      <div class="shot" style="height:232px"><img src="assets/rep-form.png" alt="Prototype: promise form showing the no date, no save error"></div>
+      <p style="margin-top:10px;font-size:21px;font-weight:700">No date, no save</p>
+    </div>
+    <div>
+      <div class="shot" style="height:232px"><img src="assets/rep-confirmation.png" alt="Prototype: promise saved confirmation"></div>
+      <p style="margin-top:10px;font-size:21px;font-weight:700">Saved once</p>
+    </div>
+    <div>
+      <div class="shot" style="height:232px"><img src="assets/rep-exit.png" alt="Prototype: flagged account exits to a rep"></div>
+      <p style="margin-top:10px;font-size:21px;font-weight:700">Flagged account exits</p>
+    </div>
+  </div>
+
+  <div class="source">Sources: user-story-to-be-process.md (Estimates); submissions/jira.csv (41 stories); prototype pages rep-form, rep-confirmation, rep-exit.</div>
+  <div class="foot"><span class="brand">Sigma Labs</span><span class="num">6 / 8</span></div>
+</section>
+<aside class="notes">
+  <h4>Speaker notes &middot; Slide 6 &middot; about 30 seconds</h4>
+  <p><b>One message:</b> the work is specified and sized, and the key screens exist, but a few inputs are still open and we have not invented them.</p>
+  <p><b>Say:</b> "The backlog is in Jira and Phase 1 fits the cap with two points to spare, which is thin. These three screens show the controls working: no date, no save; saved once with a pilot or control tag; and the flagged account exit. Anything we could not source, like the date window, is marked to be confirmed."</p>
+  <p><b>The table:</b> 41 stories in Jira (13 High, 24 Medium, 4 Low, matching Phase 1, 1b and 2). Phase 1: 13 stories and 43 points against a 45-point cap, which stands for the £85k and 3 months. Phase 1b: 24 stories and 62 points, not in the £85k, funded after the pilot. Phase 2: 4 stories and 29 points; they need PF-02 (a single contact record and status list) or are deferred by the scope. The margin is 2 points (4%).</p>
+  <p><b>Build order:</b> (1) foundations: status list, risk flag screen, safe write to the legacy system; (2) the core promise path; (3) controls and exceptions; (4) measurement for the pilot. If sizes come in higher, drop in this order: the weekly summary (run it as a manual report), then team leader reassign, then the status list.</p>
+  <p><b>The screenshots:</b> from the clickable prototype, which has 16 linked pages with fake demo data. Every screen is tagged Phase 1 or Phase 1b and annotated with its story IDs, rule and next step. Left: the form refuses an incomplete promise and says why. Middle: saved once, stamped with rep, channel, time and pilot or control group. Right: a flagged account never opens the form, is handled rep-led, and the exit is recorded.</p>
+  <p><b>Still to confirm (marked TBC, not invented):</b> how reps verify callers today (A2); the allowed promise date window (A3); the owner rule (A5); the overdue grace period and who can reassign (A6); and legacy system write access, a test environment and a rollback plan. Reps were burned by the last system update (SN-084), so safe write comes first.</p>
+  <p><b>Be upfront:</b> point sizes are our relative estimates and have not been checked with the build team.</p>
+  <p><b>Evidence:</b> user-story-to-be-process.md (Estimates table, prioritisation note); submissions/jira.csv; submissions/prototype/ (rep-form, rep-confirmation, rep-exit); to-be-outcomes.md (A2 to A6).</p>
+</aside>
+</div>
+
+<!-- 7. CHANGE RISKS -->
+<div class="page">
+<section class="slide" id="s7">
+  <div class="eyebrow">Change risks and mitigations</div>
+  <h2 class="title">Each group has a risk and a mitigation</h2>
+
+  <div class="grid cols-3" style="gap:18px">
+    <div class="card" style="min-height:360px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><h3 style="margin:0">Reps</h3><span class="tag solid">Live in Phase 1</span></div>
+      <p class="muted" style="font-size:14px;font-weight:700;letter-spacing:0.08em">RISK</p>
+      <p style="margin-bottom:22px;font-weight:600;font-size:25px">Spreadsheets keep running in parallel</p>
+      <p class="orange" style="font-size:14px;font-weight:700;letter-spacing:0.08em">MITIGATION</p>
+      <p style="font-weight:600;font-size:25px">Weekly summary and pilot champions</p>
+    </div>
+    <div class="card" style="min-height:360px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><h3 style="margin:0">Compliance</h3><span class="tag solid">Live in Phase 1</span></div>
+      <p class="muted" style="font-size:14px;font-weight:700;letter-spacing:0.08em">RISK</p>
+      <p style="margin-bottom:22px;font-weight:600;font-size:25px">Approval withheld, or a vulnerable customer automated</p>
+      <p class="orange" style="font-size:14px;font-weight:700;letter-spacing:0.08em">MITIGATION</p>
+      <p style="font-weight:600;font-size:25px">Risk flag screen, rep-led exit, early review</p>
+    </div>
+    <div class="card" style="min-height:360px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><h3 style="margin:0">Customers</h3><span class="tag later">Phase 1b</span></div>
+      <p class="muted" style="font-size:14px;font-weight:700;letter-spacing:0.08em">RISK</p>
+      <p style="margin-bottom:22px;font-weight:600;font-size:25px">No route to a person</p>
+      <p class="orange" style="font-size:14px;font-weight:700;letter-spacing:0.08em">MITIGATION</p>
+      <p style="font-weight:600;font-size:25px">"Talk to a person" route, built first</p>
+    </div>
+  </div>
+
+  <div class="source">Sources: Week 2 ADKAR.md; phase_one_scope.md sections 1, 3, 4; user-story-to-be-process.md (prioritisation note).</div>
+  <div class="foot"><span class="brand">Sigma Labs</span><span class="num">7 / 8</span></div>
+</section>
+<aside class="notes">
+  <h4>Speaker notes &middot; Slide 7 &middot; about 30 seconds</h4>
+  <p><b>One message:</b> the biggest risks are about people, not technology, and two of the three groups are affected from day one.</p>
+  <p><b>Say:</b> "Reps could carry on with spreadsheets, which would hide the benefit. Compliance could withhold approval. Customers are protected in Phase 1 because they do not use the portal yet. We also carry three delivery risks: the uplift, the legacy system write, and a thin margin on the cap."</p>
+  <p><b>Reps (live in Phase 1):</b> Risk: reps keep using spreadsheets and phone contact in parallel, so duplicate outreach and reconciliation continue and the new process looks successful on paper. Mitigation: the weekly summary shows promises captured, reconciliation hours saved and cases routed rep-led (RPT-01); experienced reps run the pilot as champions and tell us which cases stay rep-led. Context: reps are highly aware of the workarounds but have low desire, since experienced reps are faster than the official process, and some were burned by the last system update (SN-084).</p>
+  <p><b>Compliance and risk (live in Phase 1):</b> Risk: compliance withholds approval or imposes late controls, which delays go-live; or a vulnerable customer is handled by automation, which is a regulatory breach. Mitigation: share the To-Be map early with decision points and the escalation rules for hardship, vulnerability and disputes; the risk flag screen (RTE-02), the rep-led exit (RTE-03) and an interim audit record (RPT-05) are all in Phase 1; agree compliance metrics for the pilot and report them before wider rollout. Compliance approval is the critical dependency for go-live.</p>
+  <p><b>Customers (waits for Phase 1b):</b> Risk: customers try the portal, hit a case it cannot handle, find no route to a person, and go back to calling or complain. Mitigation: a visible "talk to a person" route that passes case context to a rep, built before any customer sees the portal. Customers are not exposed in Phase 1 because the portal is not shown to them.</p>
+  <p><b>Also carrying (delivery risks):</b> (1) the finance uplift is Low confidence, which the pilot tests; (2) writes to the legacy system need access, testing and a rollback plan; (3) the 45-point cap has only 2 points of margin.</p>
+  <p><b>Be upfront:</b> the ADKAR ratings are our judgement of the interview evidence, not measured scores. The rep workshop on which cases stay rep-led is deferred; champions carry that input during the pilot.</p>
+  <p><b>Evidence:</b> Week 2 ADKAR.md (risks and mitigations by group); phase_one_scope.md sections 1, 3, 4, 5; user-story-to-be-process.md (prioritisation note, Estimates).</p>
+</aside>
+</div>
+
+<!-- 8. THE ASK -->
+<div class="page">
+<section class="slide" id="s8">
+  <div class="eyebrow">The approval ask</div>
+  <h2 class="title">Approve Phase 1 and the Phase 1b gate</h2>
+
+  <svg viewBox="0 0 1168 196" width="1168" height="196" role="img" aria-label="Indicative roadmap by month">
+    <g font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+      <line x1="0" y1="24" x2="1168" y2="24" stroke="#4b4f55"/>
+      <g font-size="14" fill="#b4b8be" text-anchor="middle">
+        <text x="0" y="16" text-anchor="start">Month 0</text>
+        <text x="292" y="16">3</text>
+        <text x="584" y="16">6</text>
+        <text x="876" y="16">9</text>
+        <text x="1168" y="16" text-anchor="end">12</text>
+      </g>
+      <g stroke="#4b4f55"><line x1="292" y1="20" x2="292" y2="28"/><line x1="584" y1="20" x2="584" y2="28"/><line x1="876" y1="20" x2="876" y2="28"/></g>
+      <line x1="584" y1="28" x2="584" y2="196" stroke="#ff7a1a" stroke-width="2" stroke-dasharray="5 4"/>
+
+      <rect x="0" y="36" width="292" height="32" rx="5" fill="#ff7a1a"/>
+      <text x="12" y="58" font-size="18" font-weight="800" fill="#2b2d30">Phase 1 build</text>
+
+      <rect x="292" y="76" width="292" height="32" rx="5" fill="rgba(255,122,26,0.15)" stroke="#ff7a1a" stroke-width="2"/>
+      <text x="304" y="98" font-size="18" font-weight="700" fill="#ff7a1a">Pilot vs control</text>
+      <polygon points="584,70 600,92 584,114 568,92" fill="#ff7a1a"/>
+      <text x="612" y="98" font-size="18" font-weight="700" fill="#f2f2f2">Go / no-go</text>
+
+      <rect x="584" y="116" width="389" height="32" rx="5" fill="none" stroke="#7d838a" stroke-width="2"/>
+      <text x="596" y="138" font-size="18" font-weight="700" fill="#b4b8be">Phase 1b: customer portal</text>
+
+      <rect x="681" y="156" width="487" height="32" rx="5" fill="none" stroke="#7d838a" stroke-width="2" stroke-dasharray="6 4"/>
+      <text x="693" y="178" font-size="18" font-weight="700" fill="#b4b8be">Plan selection reviewed</text>
+    </g>
+  </svg>
+
+  <div class="grid" style="grid-template-columns:1.15fr 1fr;gap:20px;margin-top:22px">
+    <div class="card accent">
+      <h3 class="orange">Decisions today</h3>
+      <ul>
+        <li><b>Approve Phase 1:</b> about £85k, 3 months</li>
+        <li><b>Approve rep-first</b> delivery</li>
+        <li><b>Agree the gate:</b> Phase 1b (about £117k) only if the pilot beats break-even</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 class="orange">Needed from you</h3>
+      <ul>
+        <li><b>Daniel:</b> compliance sign-offs</li>
+        <li><b>Gareth:</b> caller check, owner rule, overdue rule</li>
+        <li><b>Amina and Finance:</b> date window, pilot figures</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="source">Indicative timings. Sources: phase_one_scope.md sections 2b, 2c, 3, 4; to-be-outcomes.md (A1 to A6); Week 1 week-1-recommendation-summary.md.</div>
+  <div class="foot"><span class="brand">Sigma Labs</span><span class="num">8 / 8</span></div>
+</section>
+<aside class="notes">
+  <h4>Speaker notes &middot; Slide 8 &middot; about 35 seconds</h4>
+  <p><b>One message:</b> approve a small, controlled first step now; the pilot, not opinion, decides what we fund next.</p>
+  <p><b>If leadership approves:</b> we confirm owners first, then secure legacy system write access, a test environment and a rollback plan before build starts. Gareth confirms A2, A5 and A6. Daniel reviews the To-Be map and signs off the flagged and dispute exit and the interim audit record. Build then runs in order: foundations first (status list, risk flag screen, safe write), then the core promise path, then controls, then pilot measurement. Every promise is tagged pilot or control from the first one, and the weekly rep summary is live when the pilot starts. Finance reports monthly recoveries for both groups. At the gate we compare the measured uplift with break-even and bring the Phase 1b decision back to you.</p>
+  <p><b>Say:</b> "Three decisions today: approve Phase 1, approve rep-first, and agree the Phase 1b gate. If you approve, we start by confirming owners and securing legacy system access, build in the order on slide 6, and come back at the gate with real pilot numbers."</p>
+  <p><b>The roadmap (indicative):</b> Phase 1 build is about 3 months and 43 of 45 points. The pilot against a control group runs 2 to 3 months after go-live. The go/no-go gate compares the measured uplift with the break-even of about 0.14%. Phase 1b, the customer portal, is about 8 sprints and is released only after the gate. Plan selection (SS-04) is reviewed from about month 7, and only if the straightforward-case rule (PF-05) and compliance sign-off are agreed. Month markers are indicative.</p>
+  <p><b>Decisions requested:</b> (1) Approve Phase 1: about £85k build and about £17k a year to run, 3 months. (2) Approve the rep-first approach: customers do not self-serve until Phase 1b. (3) Agree the Phase 1b gate: about £117k is released only if the pilot beats break-even, Daniel signs off the identity check, and the "talk to a person" route is built before any customer sees the portal.</p>
+  <p><b>Needed from you to start:</b> Daniel: sign-off on the flagged and dispute exit and the interim audit record, review of the To-Be map, pilot compliance metrics, and sign-off of the identity check before Phase 1b (A1). Gareth: how reps verify callers today (A2), the owner rule (A5), and the overdue grace period and who can reassign (A6). Others: the promise date window (Amina with Compliance, A3); monthly recoveries for pilot and control (Finance); legacy system write access, a test environment and a rollback plan (legacy system owner).</p>
+  <p><b>Evidence:</b> phase_one_scope.md sections 2b, 2c, 3 (assumptions 1 to 3) and 4; to-be-outcomes.md (A1 to A6); user-story-to-be-process.md (Estimates); Week 1 week-1-recommendation-summary.md (SS-04 around month 7). Phase 1b "about £117k and 8 sprints" is the scope document's extrapolation, not a costed estimate.</p>
+</aside>
+</div>
+
+</body>
+</html>

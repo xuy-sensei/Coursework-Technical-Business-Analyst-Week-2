@@ -1,6 +1,6 @@
 # To-Be process map: measurable outcomes
 
-Map: [to-be-process-map.bpmn](./to-be-process-map.bpmn) (image: [to-be-process-map-phased.png](./to-be-process-map-phased.png), coloured by phase). It replaces the As-Is map, [as-is-process-map.bpmn](../as-is-process/as-is-process-map.bpmn), for the promise-to-pay journey only. Pain points (PP-xx) are in [pain_point_register.md](../markdown_files/pain_point_register.md). Scope is [phase_one_scope.md](../../phase_one_scope.md). The map's step IDs (S, R, X, G, O) are the keys for Jira stories.
+Map: [to-be-process-map.bpmn](./to-be-process-map.bpmn) (image: [to-be-process-map-phased.png](./to-be-process-map-phased.png), coloured by phase). It replaces the As-Is map (`as-is-process-map.bpmn` in the Week 1 repo) for the promise-to-pay journey only. Pain points (PP-xx) are in `pain_point_register.md` in the Week 1 repo. Scope is [phase_one_scope.md](../phase_one_scope.md). The map's step IDs (S, R, X, G, O) are the keys for Jira stories.
 
 **Lanes:** customer, Smart-Recovery portal, collections representative, team leader / manager (the fourth lane is needed for manager intervention, X5).
 
@@ -27,7 +27,7 @@ The map is built around the top-ranked opportunity, SS-03 (ROI 1,387%, payback 0
 
 ## Phasing: what is built in Phase 1
 
-The map shows the target process and is coloured by phase: teal is Phase 1 and purple is Phase 1b, with the outline colour still showing the path type (see the legend on the map). Phase 1 builds the rep entry path only, to fit the 45-point cap (see [user-story-to-be-process.md](../user-story-to-be-process.md), Estimates). The customer portal entry is Phase 1b. Shared steps (S4 to S12, G2 to G5) are teal because Phase 1 builds them for reps and Phase 1b extends them to customers. In Phase 1 the rep path does not use the X4a and X4b exits: a bad date returns to the form (PTP-05) and "something else" is not offered. The image [to-be-process-map-phased.png](./to-be-process-map-phased.png) was rendered from the coloured map with bpmn.io, so it carries the bpmn.io watermark. Re-export from Camunda Modeler for a clean copy. The older [to-be-process-map.png](./to-be-process-map.png) predates the phase colours.
+The map shows the target process and is coloured by phase: teal is Phase 1 and purple is Phase 1b, with the outline colour still showing the path type (see the legend on the map). Phase 1 builds the rep entry path only, to fit the 45-point cap (see [user-story-to-be-process.md](../user-story-to-be-process.md), Estimates). The customer portal entry is Phase 1b. Shared steps (S4 to S12, G2 to G5) are teal because Phase 1 builds them for reps and Phase 1b extends them to customers. In Phase 1 the rep path does not use the X4a and X4b exits: a bad date returns to the form (PTP-05) and "something else" is not offered. The image [to-be-process-map-phased.png](./to-be-process-map-phased.png) was rendered from the coloured map with bpmn.io, so it carries the bpmn.io watermark. Re-export from Camunda Modeler for a clean copy.
 
 | Map element | Phase | Stories |
 |---|---|---|
@@ -76,7 +76,7 @@ Also assumed: logging abandoned attempts (X6) adds a line to the Phase 1 weekly 
 
 ## Draft story for the identity check (S2, S3, G1, X1)
 
-No Jira backlog exists in the repo yet. This draft keeps the map, the scope doc and the backlog aligned.
+This draft is now story AV-01 (CLTBPKH-10) in the backlog, with its full acceptance criteria in [user-story-to-be-process.md](../user-story-to-be-process.md) and `submissions/jira.csv`. The draft stays here so the map, the scope doc and the backlog stay aligned.
 
 > **As a** customer opening the portal, **I want** to confirm who I am with my account reference and one identifier, **so that** only I can record a promise on my account.
 >
